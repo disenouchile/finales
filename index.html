@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregas finales 2026·2 — Diseño, Universidad de Chile</title>
+<meta name="description" content="Entregas finales de la Carrera de Diseño de la Universidad de Chile, segundo semestre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Base ===== */
+@property --h{syntax:"<number>";inherits:true;initial-value:70}
+@keyframes tono{from{--h:0}to{--h:360}}
+:root{
+  --bg:#0a0a0a; --ink:#f4f4f0; --dim:#2b2b2b; --mute:#8a8a85;
+  /* Verde HSB 70° 43% 99% = HSL 70° 95,5% 77,7%. El tono (--h) da la vuelta completa cada 20 s. */
+  --lime:hsl(var(--h) 95.5% 77.7%); --paper:#fbfbf7; --black:#111;
+  animation:tono 20s linear infinite;
+  --disp:"Archivo","Arial Narrow",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.disp{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--black);color:var(--paper);border:1px solid #333;font:700 15px var(--mono);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad)}
+.logo{display:grid;font:800 19px/.9 var(--disp);font-stretch:62%;text-decoration:none;text-transform:uppercase;color:var(--ink)}
+.logo span:nth-child(2){padding-left:9px;rotate:-6deg}
+.logo span:nth-child(3){rotate:6deg}
+.icon{width:46px;height:46px;display:grid;place-items:center;background:var(--black);border:1px solid #333}
+.icon i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transition:.3s}
+body.menu .icon i{box-shadow:none;transform:rotate(45deg)}
+body.menu .icon i::after{content:"";display:block;width:18px;height:2px;background:currentColor;transform:rotate(90deg)}
+#nav{position:fixed;inset:0;z-index:40;background:var(--black);display:grid;align-content:center;padding:var(--pad);clip-path:circle(0 at calc(100% - 60px) 43px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
+#nav a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2a2a2a;padding:10px 0;text-decoration:none;font-size:clamp(48px,10vw,120px)}
+#nav a:hover{color:var(--lime)}
+#nav a small{font:400 14px var(--mono);color:var(--mute)}
+</style>
+<header id="top">
+  <a class="logo" href="#inicio" aria-label="Inicio"><span>Di</span><span>se</span><span>ño</span></a>
+  <div class="tools">
+    <button class="icon" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+<nav id="nav" aria-label="Menú">
+  <a class="disp" href="#inicio">Inicio <small>00</small></a>
+  <a class="disp" href="#indice">Entregas <small id="navCount">—</small></a>
+  <a class="disp" href="#proyectos">Talleres <small>→</small></a>
+  <a class="disp" href="#pie">Créditos <small>↓</small></a>
+</nav>
+
+<!-- ===== Hero ===== -->
+<style>
+#inicio{position:relative;min-height:100svh;display:grid;place-content:center;padding:120px var(--pad) 80px;text-align:center;overflow:hidden}
+#inicio::after{content:"";position:absolute;inset:0;z-index:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
+.lines{position:relative;z-index:1}
+.lines .disp{display:block;font-size:clamp(38px,6.2vw,104px);color:var(--dim);filter:blur(2.5px);transition:color .6s,filter .6s}
+.lines .disp.on{color:var(--ink);filter:none}
+.sticker{position:fixed;left:50%;bottom:10px;translate:-50% 0;z-index:35;width:clamp(150px,17vw,230px);aspect-ratio:1;border-radius:50%;background:var(--lime);color:var(--black);display:grid;place-items:center;text-decoration:none;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:scale .3s,opacity .4s,translate .4s}
+.sticker:hover{scale:1.06}
+.sticker.off{opacity:0;translate:-50% 40%;pointer-events:none}
+.sticker svg{position:absolute;inset:8%;width:84%;height:84%;animation:spin 18s linear infinite}
+.sticker b{font:700 16px/1.2 var(--mono);text-align:center}
+@keyframes spin{to{rotate:360deg}}
+</style>
+<section id="inicio">
+  <h1 class="lines" aria-label="Diseño en la Universidad de Chile. Entregas finales. Segundo semestre de 2026.">
+    <span class="disp on">Diseño en la Universidad de Chile.</span>
+    <span class="disp">Entregas finales.</span>
+    <span class="disp">Segundo semestre de 2026.</span>
+  </h1>
+  <a class="sticker" href="#indice" aria-label="Ver entregas">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="2"><textPath href="#c">ENTREGAS FINALES · DISEÑO · 2026·2</textPath></text></svg>
+    <b>Ver<br>entregas</b>
+  </a>
+</section>
+
+<!-- ===== Statement ===== -->
+<style>
+#manifiesto{padding:18vh var(--pad);min-height:90vh;display:grid;place-items:center}
+#manifiesto h2{font-size:clamp(36px,6vw,96px);text-align:center;max-width:14ch;margin:0}
+#manifiesto h2 span{opacity:.15;transition:opacity .25s}
+#manifiesto p{max-width:60ch;margin:48px auto 0;text-align:center;color:var(--mute)}
+</style>
+<section id="manifiesto">
+  <div>
+    <h2 class="disp" id="statement">EVALUAR, CREAR, GESTIONAR Y SISTEMATIZAR.</h2>
+    <p>Muestra finales de los proyectos de la Carrera de Diseño de la Universidad de Chile, 14 y 15 de diciembre de 2026</p>
+  </div>
+</section>
+
+<!-- ===== Horizontal strip ===== -->
+<style>
+#tira{position:relative}
+#tira .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
+#tira .big{position:absolute;top:12vh;left:0;white-space:nowrap;font-size:clamp(120px,26vw,420px);will-change:transform}
+#track{position:relative;display:flex;gap:18px;padding:0 var(--pad);margin-top:18vh;will-change:transform}
+.card{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:1;position:relative;overflow:hidden;background:#1a1a1a;border:1px solid #000;text-decoration:none}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.card.empty{background:#1e1e1e;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.card.empty:nth-child(even){background:#262626}
+.card .cn{font-size:13px;color:var(--mute)}
+.card .ct{font-size:clamp(28px,3vw,44px)}
+.card .tag{position:absolute;left:50%;bottom:16%;translate:-50% 0;rotate:-6deg;background:var(--paper);color:var(--black);padding:8px 14px;font:700 13px var(--mono);letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .3s}
+.card:hover .tag,.card:focus-visible .tag{opacity:1}
+</style>
+<section id="tira" aria-label="Portadas">
+  <div class="pin">
+    <div class="big disp" id="bigText" aria-hidden="true">Entregas 2026·2 — Entregas 2026·2 —</div>
+    <div id="track"></div>
+  </div>
+</section>
+
+<!-- ===== Index ===== -->
+<style>
+#indice{padding:16vh var(--pad) 10vh;max-width:1400px;margin:auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.head h2{font-size:clamp(56px,10vw,150px);margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;background:transparent;border:1px solid #3a3a3a;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--lime);color:var(--black);border-color:var(--lime)}
+#list{list-style:none;margin:0;padding:0;border-top:1px solid #2a2a2a}
+#list a{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #2a2a2a;text-decoration:none;transition:padding .3s,color .3s}
+#list a:hover{padding-inline:14px;color:var(--lime)}
+#list .n{color:var(--mute);font-size:14px}
+#list .t{font-size:clamp(30px,4.6vw,64px)}
+#list .m{font-size:13px;color:var(--mute);text-align:right}
+#peek{position:fixed;z-index:30;width:260px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;opacity:0;rotate:4deg;transition:opacity .2s;box-shadow:0 20px 60px #000}
+@media(max-width:640px){#list a{grid-template-columns:3ch minmax(0,1fr)}#list .m{grid-column:2;text-align:left}}
+</style>
+<section id="indice">
+  <div class="head">
+    <h2 class="disp">Índice</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por taller"></div>
+  </div>
+  <ol id="list"><li style="padding:20px 0;color:var(--mute)">Cargando proyectos…</li></ol>
+</section>
+<img id="peek" alt="">
+
+<!-- ===== Projects ===== -->
+<style>
+#proyectos{padding:0 0 10vh}
+.proj{padding:12vh var(--pad);border-top:1px solid #222;max-width:1600px;margin:auto}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;margin-bottom:48px}
+.ph .num{font:800 clamp(80px,13vw,200px)/.8 var(--disp);font-stretch:62%;color:var(--lime)}
+.ph h3{font-size:clamp(48px,8.5vw,140px);margin:0;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:640px){.ph{grid-template-columns:minmax(0,1fr)}.ph h3{font-size:clamp(44px,14vw,90px)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.tags span{border:1px solid #3a3a3a;padding:6px 12px;font-size:13px}
+.tags span:first-child{background:var(--paper);color:var(--black);border-color:var(--paper);font-weight:700}
+.pb{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.pb{grid-template-columns:minmax(0,1fr)}}
+.ticket{position:sticky;top:100px;background:var(--paper);color:var(--black);padding:34px 28px;rotate:-1.2deg;font-size:15px;line-height:1.6;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;
+          mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
+@media(max-width:900px){.ticket{position:static}}
+.ticket h4{margin:0 0 12px;font-size:15px}
+.ticket p{margin:0 0 14px}
+.ticket .label{font-size:12px;color:#777;margin:0 0 4px}
+.ticket .purpose{font-weight:700}
+.ticket .empty{color:#888;font-size:13px}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed #aaa;font-size:13px}
+.ticket dt{color:#777}.ticket dd{margin:0}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:none;scroll-snap-align:start;margin:0;background:#161616;height:clamp(340px,62vh,680px);aspect-ratio:var(--ar,2/3);overflow:hidden}
+.rail .hold{flex:none;height:clamp(340px,62vh,680px);aspect-ratio:2/3;background:#1e1e1e;padding:16px;display:flex;align-items:flex-end;font-size:13px;color:var(--mute)}
+.rail .hold:nth-child(even){aspect-ratio:3/4;background:#262626}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .6s;opacity:0}
+.rail img.ok{opacity:1}
+.gnav{display:flex;align-items:center;gap:8px;margin-top:16px}
+.gnav button{width:46px;height:46px;border:1px solid #3a3a3a;background:transparent;font-size:18px}
+.gnav button:hover{background:var(--lime);color:var(--black);border-color:var(--lime)}
+.gnav span{margin-left:auto;font-size:13px;color:var(--mute)}
+</style>
+<section id="proyectos" aria-label="Proyectos"></section>
+
+<!-- ===== Footer ===== -->
+<style>
+#pie{background:var(--lime);color:var(--black);padding:22vh var(--pad) 24px;overflow:hidden}
+#pie h2{font-size:clamp(44px,7vw,110px);margin:0 0 18vh;max-width:16ch}
+#pie h2 a{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-weight:700;font-size:15px}
+.links div{display:flex;flex-wrap:wrap;gap:10px}
+.links a{text-decoration:none}.links a:hover{text-decoration:underline}
+.mega{font-size:29vw;line-height:.82;margin:24px 0 0;text-align:center;white-space:nowrap}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;margin-top:18px}
+</style>
+<footer id="pie">
+  <h2 class="disp">Llegaste al final. <a href="#indice">¿Volvemos a mirar?</a></h2>
+  <div class="links">
+    <div><a href="#inicio">Inicio</a>·<a href="#indice">Entregas</a></div>
+    <div><a href="https://fau.uchile.cl/carreras/4929/diseno">Carrera de Diseño · FAU, Universidad de Chile</a></div>
+  </div>
+  <div class="mega disp" aria-hidden="true">Diseño</div>
+  <div class="fine"><span>Carrera de Diseño · Facultad de Arquitectura y Urbanismo · Universidad de Chile</span><span id="updated">Entregas 2026·2</span></div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   CONFIGURACIÓN
+   - API_KEY: clave de la API de Google Drive (Google Cloud Console).
+     Sin clave, el sitio muestra las fotos de FOLDERS_COPY, más abajo.
+   - ROOT_FOLDER_ID: carpeta que contiene una subcarpeta por proyecto.
+   - REFRESH_SECONDS: con API_KEY, cada cuánto se vuelven a revisar las
+     carpetas para mostrar fotos nuevas sin recargar la página.
+   ===================================================================== */
+const CONFIG = {
+  API_KEY: 'AIzaSyD-2SWPdAJJ3EqTU7S4Yb8i-r7mdfbALHc',
+  ROOT_FOLDER_ID: '1dacQvPqcHzWvqYaDL1x7a6xLs3THraPi',
+  REFRESH_SECONDS: 60
+};
+
+/* =====================================================================
+   TEXTOS DE LA PÁGINA (tomados de la planilla el 18-12-2026)
+   Edítalos directamente aquí.
+   - PURPOSE: propósito formativo de cada nivel; se muestra en todos los
+     proyectos de ese nivel.
+   - PROJECTS: un bloque por proyecto, ordenado por "numero".
+       codigo       inicio del nombre de su carpeta en Drive (de ahí salen las fotos)
+       nivel        debe coincidir con una clave de PURPOSE; también arma los filtros
+       numero       número grande del bloque y orden en el índice
+       nombre       título del bloque
+       descripcion  texto bajo el propósito
+     Campos opcionales: proposito (reemplaza el del nivel solo en ese
+     proyecto) y estudiantes.
+   ===================================================================== */
+const PURPOSE = {
+  'Proyecto I':   'Desarrollar la observación, definición y conceptualización de relaciones presentes en el entorno mediante herramientas de representación propias del diseño.',
+  'Proyecto II':  'Profundizar en la observación y problematización del contexto, conceptualizando propuestas de baja complejidad enfocadas en la interfaz y la interacción.',
+  'Proyecto III': 'Aplicar la metodología del diseño y sus especialidades, integrando contexto, usuario, problema, requerimientos y restricciones en el planteamiento de propuestas.',
+  'Proyecto IV':  'Profundizar en los instrumentos de la metodología del diseño para desarrollar propuestas de complejidad media en contextos multiescalares con restricciones productivas básicas.',
+  'Proyecto V':   'Estructurar proyectos y propuestas de complejidad media-alta con énfasis en la morfología y la técnica, asegurando factibilidad tecnológica-productiva en su contexto.',
+  'Proyecto VI':  'Estructurar proyectos y propuestas de alta complejidad con énfasis en la ciencia y la tecnología, asegurando factibilidad técnica, productiva y económica en su contexto.',
+  'Proyecto VII': 'Estructurar proyectos y propuestas de alta complejidad con énfasis en la comunicación y la estrategia, integrando su gestión y factibilidad en un escenario profesional real.'
+};
+
+const PROJECTS = [
+  {codigo:'AUD10001-1', nivel:'Proyecto I',   numero:'01', nombre:'INICIO',           descripcion:'Sección a cargo del Prof. Daniel Ferrera'},
+  {codigo:'AUD10001-2', nivel:'Proyecto I',   numero:'02', nombre:'EXPLORACIONES',    descripcion:'Sección a cargo de la Prof. Paula Ron'},
+  {codigo:'AUD20001-1', nivel:'Proyecto II',  numero:'03', nombre:'INFUSIONES',       descripcion:'Sección a cargo del Prof. Christian Basáez'},
+  {codigo:'AUD20001-2', nivel:'Proyecto II',  numero:'04', nombre:'RITOS',            descripcion:'Sección a cargo de la Prof. Andrea Meza'},
+  {codigo:'AUD20001-3', nivel:'Proyecto II',  numero:'05', nombre:'MADERA',           descripcion:'Sección a cargo del Prof. Mauricio Vico'},
+  {codigo:'AUD30001-1', nivel:'Proyecto III', numero:'06', nombre:'LETREROS',         descripcion:'Sección a cargo de la Prof. Simoné Malacchini'},
+  {codigo:'AUD30001-2', nivel:'Proyecto III', numero:'07', nombre:'CARTONES',         descripcion:'Sección a cargo de la Prof. Macarena Becas'},
+  {codigo:'AUD40001-1', nivel:'Proyecto IV',  numero:'08', nombre:'VITRALES',         descripcion:'Sección a cargo del Prof. René Perea'},
+  {codigo:'AUD40001-2', nivel:'Proyecto IV',  numero:'09', nombre:'OFICIOS',          descripcion:'Sección a cargo del Prof. Marcos Calderón'},
+  {codigo:'AUD40001-3', nivel:'Proyecto IV',  numero:'10', nombre:'ROTOSCOPIA',       descripcion:'Sección a cargo del Prof. Ricardo Castro'},
+  {codigo:'AUD40001-4', nivel:'Proyecto IV',  numero:'11', nombre:'CONTENEDORES',     descripcion:'Sección a cargo de la Prof. Clarisa Menteguiaga'},
+  {codigo:'AUD5I001-1', nivel:'Proyecto V',   numero:'12', nombre:'INDUMENTARIA',     descripcion:'Sección a cargo de la Prof. Paulina Mella'},
+  {codigo:'AUD5I001-2', nivel:'Proyecto V',   numero:'13', nombre:'BURRITOS',         descripcion:'Sección a cargo del Prof. Sergio Donoso'},
+  {codigo:'AUD5V001-1', nivel:'Proyecto V',   numero:'14', nombre:'CIENCIA ANIMADA',  descripcion:'Sección a cargo del Prof. Sebastián Pagueguy'},
+  {codigo:'AUD6I001-1', nivel:'Proyecto VI',  numero:'15', nombre:'SINGULAR COFFEE',  descripcion:'Sección a cargo del Prof. Carlos Román'},
+  {codigo:'AUD6V001-1', nivel:'Proyecto VI',  numero:'15', nombre:'ORGANIZACIONES',   descripcion:'Sección a cargo de la docente Mariana Muñoz'},
+  {codigo:'AUD7I001-1', nivel:'Proyecto VII', numero:'16', nombre:'JUEGOS',           descripcion:'Sección a cargo de la Prof. Patricia Campos'},
+  {codigo:'AUD7I001-2', nivel:'Proyecto VII', numero:'17', nombre:'ELECTROMOVILIDAD', descripcion:'Sección a cargo del Prof. Mauricio Tapia'},
+  {codigo:'AUD7V001-1', nivel:'Proyecto VII', numero:'18', nombre:'VINOS Y BILLETES', descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
+];
+
+/* Copia de respaldo de las carpetas con fotos (18-12-2026). Se usa si no hay API_KEY.
+   Las carpetas sin fotos no necesitan estar aquí: su bloque sale en gris. */
+const FOLDERS_COPY = [
+  ['AUD5I001-1--Proyecto-V--Mella','1VyJ1qVjcVRRbguElRILtbzEld2xHYz3f',[
+    ['01.jpeg','1ZCgpZjoGpk5EdTwUA4RalHkMN0ijlaEO'],['02.jpeg','1554x6xVkY0x6_UHhyHgJjnLemlOtUes9'],['03.jpeg','1QQ0lqnxnOlgFNOeTkR-5j5yYWlr2jdla'],['04.jpeg','1yFhujpED9KIYt7Q3wYHv4vKGZWaN71kJ'],['05.jpeg','1aqezVfEP5B426GfbKrwARoZiz0DEVrQJ'],['06.jpeg','1zLEbPzATVcxf-k2ICde5Y0LQcI8Aa9AU'],['07.jpeg','104jBzaZPxmwqi4LDx85nJbX4iarcIJSi'],['08.jpeg','1GfJmq30BzRUFKZBbmwh20pYs3ckmTJFK'],['09.jpg','1aqt1X0OhYeskHSpN-FyF7-yAGNZUeQoM']]],
+  ['AUD5I001-2--Proyecto-V--Donoso','1TBbSEb3c9xL0Y9ge_ZkPOmcDh9UwKO60',[
+    ['01.jpeg','1Lg_B1wyUeYU1i-iNdalvaOi-JZDsiQsY'],['02.jpeg','1lDyIJkVWDqcvb3wGXhvES9EN2WZBRw8L'],['03.jpeg','198mG1I04Z70k6QYYH6BR7INNjNMLQ2iF'],['04.jpeg','106NlxeFACHEi0_x3fP4PMapwAl0XJ7xx'],['05.jpeg','11nlb-gegEU5oOBRZvm6Kn7WcdyauupuQ'],['06.jpeg','1wLHEMaWZ98QU9ySCuiHksyrtT_IPHXJj'],['07.jpeg','13Ap0gg_k5_IRXaSGfPnCV4ke1r99h8xI'],['08.jpeg','1cswhbUBUlVj6cYY4Cuz3-ca_q3RIHRTV'],['09.jpeg','1FViXd5jViUAXC4GCYIv_-OjRlkKC-yNi'],['10.jpeg','1yHopIMNJLyOGa7Pwzw4sbcVD7gIKLiZD']]],
+  ['AUD6I001-1--Proyecto-VI--Roman','1jXZn0qXJyJg5kNAn9VRAptW4qP3YfJd8',[
+    ['01.jpeg','12l-yFeorjISE-Y3HU4uuoWS4TDnZESPw'],['02.jpeg','10SAuSPkWsI6gV1WDBpZG0cDaG9QbBTIn'],['03.jpeg','1moBLd_7mU-o5qu93RlYw4XAzFw7rF180'],['04.jpeg','1R4FOsOqX-0Iy8ovD9l9Oz2laZ0N6ddZh'],['05.jpeg','13tzLKA7mVq3qxQzbu73ufgrbkzHGT8mx'],['06.jpeg','1IDYDTc_gAp8UugmTMfpUtWFtoojvBXS5'],['07.jpeg','1E4zScbQZMAVt_YPamN4mJHiCEJdb0NBc'],['08.jpg','1w_AqrUCp6M-a_Orjei6cNWZgbDRULhGR']]],
+  ['AUD7I001-1--Proyecto-VII--Campos','1VgQv2q1KH66jcaovGlKqilD-zzdMx_LM',[
+    ['01.jpeg','170jIf_oTxVy43p0FIFIgL0-QlZkU12cA'],['02.jpeg','1_atp22FnQahwZOJvnkwhMptOKmPNk1rq'],['03.jpeg','1RQeH3IlEmPufER1MIu0fTWwlFCdFlzBx'],['04.jpeg','1vBV4tKyROBHQq8XD2XrLemf5J0wHiYQK'],['05.jpeg','1JCXz4ZjCo7rgQQILeVuI4ywcQAD_gVpg'],['06.jpeg','1mQbb1uSfikQbB5zlbl3FLS5wSNFZD_SO'],['07.jpeg','1Rt5qba_LupEwdhmMbcj1iilnO5Pf_d8s'],['08.jpeg','1bJYd931x0lH-NqBVuUyDVEjfisu3XvVS'],['09.jpeg','1wDpNxxwlaDoOU8SApkggwD2s5aBKtfNT'],['10.jpeg','1In9YFU6waHfg4VQMDmEHNw0jX_OgHUva'],['11.jpeg','1I1tSCyks2VGKVe3gtwgVXsIS4wNvUJff'],['12.jpeg','1oSDe8W11ruxHAL43DPj6Gt3qnYcs09uu'],['13.jpeg','18xK6HI9zrbyCCjseycVYK_TFQgnYQtIQ'],['14.jpeg','1bdEprjZjxdkzIuCT-P-TgXsEG0xOZANA']]],
+  ['AUD7I001-2--Proyecto-VII--Tapia','1ZGW22JND2QSXE3p6SD44XYQAETMxClXv',[
+    ['01.jpeg','1xQAs2GwSsGlzsRpG0KsOzLYyZc8lr0MR'],['02.jpeg','1l__y864tJ19xsjcy6IVlDQjYs1d0uIr1'],['03.jpeg','1hsf441SubRoEW1BL-R6XqIQjxApRk4H8'],['04.jpeg','1I1uujg0uc6tJEbv0Oi3OdxiP_7-TL6fJ'],['05.jpeg','14gnk38oQ-cVDZZlYhkSecmUjNPubp5ZO'],['06.jpeg','1ojJ2oO47Ueih6M5MvzxNwsAICnWLX5y9'],['07.jpeg','1ENx47HwFPA15UvSjRQGPElRJLhZu15wh'],['08.jpeg','103GzXL0FtWpqp0CuOm1p1T2Z1RZtXelV'],['09.jpeg','1mfwYXlUplIIIDOdQHE-rDcbpHEXVYXcT'],['10.jpeg','1DeO_uTxyCZDGaI2ZvuM9ztJoLNbcW6n2'],['11.jpeg','1ZLRA-yDJMFFHXwRD7CPXWXaOvkY5e5nf'],['12.jpeg','1zYkT0KBYMNjEhncFxpGWUTzaZK52Vv0e']]],
+  ['AUD7V001-1--Proyecto-VII--Pradenas','1rHtrfA5TqPwy7YG092ln9uE8jNe7Nuw-',[
+    ['01.jpeg','1WRYTN-dkVL06Y-Upy-7Lve18D4IyfqNi'],['02.jpeg','17EuEeOfo5OBF2d7Zzoii_VaJEimjbqkd'],['03.jpeg','1YdbeDBBEBT_cljOLPxTJmbXTbDwp8VrX'],['04.jpeg','1MHR03STAOZy4Y26Vc-zKAqak3wQ7KY3Y'],['06.jpeg','1LdNSsgQ-GqK8KKzTBDKm1naBrbeMLeF8'],['07.jpeg','1zZk0p8yd58lNkMHGtZf7PkAArPt8g5rX'],['08.jpeg','1gZCjo_T0FaBhwnTXkta6B52VhzitqnIt'],['09.jpeg','1f3ysGcgSRdQoIZXwy9Z2cVa8ZJqF2qOl'],['10.jpeg','16SUsJ1adBw7QQBd_aUA-3kuOHfrQyJC6'],['30.jpeg','1iKc6fmUl6TN_5OIELE2IVKWou3ztuBCZ'],['31.jpeg','18YEI6Pgj_UUTqzCLLXp8Bm52nwPDXQ0Q'],['32.jpeg','1RumqikbdzqtrpxDc725g2VI0b5urn_R-'],['33.jpeg','1UojLJjt77Q5BnF9kelvEQiQwTT07AoSn'],['34.jpeg','1tFg5iGYQV5V7hQn_6hdOzAi3Potgu82o']]]
+].map(([name,id,files]) => ({name, id, files: files.map(([name,id]) => ({name,id}))}));
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+const codeOf = s => norm(String(s||'').split('--')[0]);
+/* Dos direcciones de Google para la misma foto. Si una falla (Google limita
+   las peticiones cuando se piden muchas fotos a la vez), se prueba la otra
+   y se reintenta con pausas crecientes. */
+const SOURCES = [
+  (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`,
+  (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`
+];
+const RETRIES = 3;
+const bad = new Set();   // fotos que no cargaron: se quitan de la página
+const img = (id, w) => SOURCES[0](id, w);
+function retrying(im, id, w, onFail){
+  let n = 0;
+  const t = im._load = (im._load || 0) + 1;      // ignora reintentos de una foto anterior
+  im.onerror = () => {
+    if (t !== im._load) return;
+    if (++n > RETRIES){ im.onerror = null; im.removeAttribute('src'); onFail && onFail(); return }
+    setTimeout(() => { if (t === im._load) im.src = SOURCES[n % SOURCES.length](id, w) + (n > 1 ? (n % 2 ? '&' : '?') + 'r=' + n : '') }, 600 * n);
+  };
+  im.src = SOURCES[0](id, w);
+}
+const pad2 = n => String(n).padStart(2,'0');
+const IMG_RE = /\.(jpe?g|png|webp|gif)$/i;
+const HOLDS = 4;   // bloques grises por proyecto sin fotos
+
+/* ---------- lectura de datos ---------- */
+async function driveList(q){
+  const out = []; let pageToken = '';
+  do {
+    const params = new URLSearchParams({q, key: CONFIG.API_KEY, pageSize: '1000',
+      fields: 'nextPageToken,files(id,name,mimeType)', supportsAllDrives: 'true', includeItemsFromAllDrives: 'true'});
+    if (pageToken) params.set('pageToken', pageToken);
+    const r = await fetch('https://www.googleapis.com/drive/v3/files?' + params);
+    if (!r.ok) throw new Error('Drive respondió ' + r.status);
+    const j = await r.json();
+    out.push(...(j.files || [])); pageToken = j.nextPageToken || '';
+  } while (pageToken);
+  return out;
+}
+async function readDrive(){
+  const folders = await driveList(`'${CONFIG.ROOT_FOLDER_ID}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  return Promise.all(folders.map(async f => ({
+    name: f.name, id: f.id,
+    files: (await driveList(`'${f.id}' in parents and mimeType contains 'image/' and trashed=false`))
+             .map(x => ({name: x.name, id: x.id, mime: x.mimeType}))
+  })));
+}
+
+async function readFolders(){
+  if (CONFIG.API_KEY){
+    try{ return await readDrive() }
+    catch(e){ console.warn('No se pudo leer Drive; se usa la copia de respaldo.', e) }
+  }
+  return FOLDERS_COPY;
+}
+
+/* Un bloque por proyecto, ordenado por "numero".
+   Las fotos se buscan en la carpeta cuyo nombre empieza con el mismo código. */
+function build(list, folders){
+  const byCode = new Map(folders.map(f => [codeOf(f.name), f]));
+  return list
+    .map((r, i) => ({r, i, n: parseInt(r.numero, 10)}))
+    .sort((a,b) => (isNaN(a.n) ? 1e9 + a.i : a.n) - (isNaN(b.n) ? 1e9 + b.i : b.n))
+    .map(({r}, i) => {
+      const code = String(r.codigo).split('--')[0].trim(), f = byCode.get(norm(code));
+      return {
+        code, slug: 'p-' + norm(code),
+        num: r.numero ? pad2(r.numero) : pad2(i + 1),
+        title: r.nombre || code,
+        course: r.nivel || '',
+        meta: {purpose: r.proposito || PURPOSE[r.nivel] || '', desc: r.descripcion || '', students: r.estudiantes || ''},
+        images: (f?.files || []).filter(x => (IMG_RE.test(x.name) || /^image\//.test(x.mime||'')) && !bad.has(x.id))
+                  .sort((a,b) => a.name.localeCompare(b.name, 'es', {numeric:true}))
+      };
+    });
+}
+
+/* ---------- render ---------- */
+let state = {projects: [], filter: ''}, sig = '';
+
+function ticketHTML(p){
+  const m = p.meta, has = m.purpose || m.desc;
+  return `
+          <h4>${esc(p.course || 'Proyecto')}</h4>
+          ${has ? `
+            ${m.purpose ? `<p class="label">Propósito formativo</p>` : ''}
+            ${m.purpose ? `<p class="purpose">${esc(m.purpose)}</p>` : ''}
+            ${m.desc ? `<p>${esc(m.desc)}</p>` : ''}`
+          : `<p class="empty">Descripción pendiente.</p>`}
+          <dl>
+            ${m.students ? `<dt>Estudiantes</dt><dd>${esc(m.students)}</dd>` : ''}
+            <dt>Código</dt><dd>${esc(p.code)}</dd>
+          </dl>`;
+}
+
+function galleryHTML(p, i){
+  if (!p.images.length) return `
+          <div class="rail" aria-label="Fotos de ${esc(p.title)} en preparación">
+            ${Array.from({length: HOLDS}, (_, j) => `<div class="hold" aria-hidden="true">${j ? '' : 'Fotos en preparación'}</div>`).join('')}
+          </div>`;
+  return `
+          <div class="rail" tabindex="0" aria-label="Imágenes de ${esc(p.title)}">
+            ${p.images.map((x,j) => `<figure><img data-id="${esc(x.id)}" data-w="1200" data-name="${esc(x.name)}" alt="${esc(p.title)} — imagen ${j+1}" loading="lazy"></figure>`).join('')}
+          </div>
+          <div class="gnav"><button type="button" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-dir="1" aria-label="Siguiente">→</button><span>${p.images.length} imágenes · desliza o usa las flechas</span></div>`;
+}
+
+function render(projects){
+  state.projects = projects;
+  const courses = [...new Set(projects.map(p => p.course).filter(Boolean))];
+  if (!courses.includes(state.filter)) state.filter = '';
+
+  $('#navCount').textContent = pad2(projects.length);
+
+  $('#track').innerHTML = projects.map(p => p.images.length ? `
+    <a class="card" href="#${p.slug}" data-c="${esc(p.course)}" data-i="${projects.indexOf(p)}">
+      <img alt="${esc(p.title)}" loading="lazy">
+      <span class="tag">${esc(p.title.toUpperCase())}</span>
+    </a>` : `
+    <a class="card empty" href="#${p.slug}" data-c="${esc(p.course)}">
+      <span class="cn">${esc(p.num)}</span>
+      <span class="ct disp">${esc(p.title)}</span>
+    </a>`).join('');
+
+  $('#filters').innerHTML = ['', ...courses].map(c =>
+    `<button type="button" data-f="${esc(c)}" aria-pressed="${c === state.filter}">${esc(c || 'Todos')}</button>`).join('');
+
+  $('#list').innerHTML = projects.map(p => `
+    <li data-c="${esc(p.course)}"><a href="#${p.slug}" data-i="${projects.indexOf(p)}"${p.images.length ? ` data-peek="${img(p.images[0].id, 600)}"` : ''}>
+      <span class="n">${esc(p.num)}</span>
+      <span class="t disp">${esc(p.title)}</span>
+      <span class="m">${esc(p.course)}<br>${esc(p.code)}</span>
+    </a></li>`).join('');
+
+  $('#proyectos').innerHTML = projects.map((p,i) => `
+    <article class="proj" id="${p.slug}" data-c="${esc(p.course)}" data-i="${i}">
+      <header class="ph">
+        <span class="num" aria-hidden="true">${esc(p.num)}</span>
+        <h3 class="disp">${esc(p.title)}</h3>
+        <div class="tags">
+          <span>${esc(p.code)}</span>
+          ${p.course ? `<span>${esc(p.course)}</span>` : ''}
+          <span>${p.images.length ? p.images.length + ' imágenes' : 'Fotos en preparación'}</span>
+        </div>
+      </header>
+      <div class="pb">
+        <aside class="ticket">${ticketHTML(p)}</aside>
+        <div class="gal">${galleryHTML(p, i)}</div>
+      </div>
+    </article>`).join('');
+
+  // galerías: cada foto con reintentos; la que no carga se quita
+  document.querySelectorAll('.rail img[data-id]').forEach(im => {
+    const box = im.parentElement, p = state.projects[+im.closest('.proj').dataset.i];
+    im.onload = () => { im.classList.add('ok'); if (im.naturalWidth) box.style.setProperty('--ar', `${im.naturalWidth}/${im.naturalHeight}`) };
+    retrying(im, im.dataset.id, im.dataset.w, () => dropImage(p, im.dataset.id));
+  });
+  // portadas de la franja: siempre la primera foto que sí carga
+  projects.forEach(loadCover);
+
+  applyFilter();
+}
+
+/* Quita una foto que no cargó y deja todo lo que depende de ella al día */
+function dropImage(p, id){
+  if (bad.has(id)) return;
+  bad.add(id);
+  console.warn('Foto quitada porque no cargó:', p.images.find(x => x.id === id)?.name, id);
+  p.images = p.images.filter(x => x.id !== id);
+  const i = state.projects.indexOf(p), art = document.querySelector(`.proj[data-i="${i}"]`);
+  if (art){
+    art.querySelector(`.rail img[data-id="${CSS.escape(id)}"]`)?.parentElement.remove();
+    const n = p.images.length;
+    art.querySelector('.tags span:last-child').textContent = n ? n + ' imágenes' : 'Fotos en preparación';
+    if (n) art.querySelector('.gnav span').textContent = n + ' imágenes · desliza o usa las flechas';
+    else art.querySelector('.gal').innerHTML = galleryHTML(p, i);
+  }
+  const a = document.querySelector(`#list a[data-i="${i}"]`);
+  if (a){ if (p.images.length) a.dataset.peek = img(p.images[0].id, 600); else delete a.dataset.peek }
+  loadCover(p);
+  sizeStrip();
+}
+
+/* Portada de la franja: carga la primera foto; si falla, pasa a la siguiente */
+function loadCover(p){
+  const card = document.querySelector(`.card[data-i="${state.projects.indexOf(p)}"]`);
+  if (!card) return;
+  const first = p.images[0];
+  if (!first){
+    card.className = 'card empty';
+    card.innerHTML = `<span class="cn">${esc(p.num)}</span><span class="ct disp">${esc(p.title)}</span>`;
+    return;
+  }
+  const im = card.querySelector('img');
+  if (!im || card.dataset.id === first.id) return;
+  card.dataset.id = first.id;
+  retrying(im, first.id, 700, () => dropImage(p, first.id));
+}
+
+function applyFilter(){
+  const f = state.filter;
+  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
+  document.querySelectorAll('#list li, .proj, .card').forEach(el => {
+    const show = !f || el.dataset.c === f;
+    if (el.classList.contains('card')) el.style.display = show ? '' : 'none'; else el.hidden = !show;
+  });
+  sizeStrip();
+}
+
+/* ---------- interacción (se enlaza una sola vez) ---------- */
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.filter = b.dataset.f; applyFilter();
+});
+
+const peek = $('#peek');
+if (matchMedia('(pointer:fine)').matches){
+  $('#list').addEventListener('mouseover', e => {
+    const a = e.target.closest('#list a');
+    if (a && a.dataset.peek){ peek.src = a.dataset.peek; peek.style.opacity = 1 } else peek.style.opacity = 0;
+  });
+  $('#list').addEventListener('mouseleave', () => peek.style.opacity = 0);
+  addEventListener('mousemove', e => { peek.style.left = e.clientX + 24 + 'px'; peek.style.top = e.clientY - 120 + 'px' });
+}
+
+$('#proyectos').addEventListener('click', e => {
+  const nav = e.target.closest('[data-dir]');
+  if (nav){ const rail = nav.closest('.gal').querySelector('.rail'); rail.scrollBy({left: rail.clientWidth * .8 * nav.dataset.dir, behavior:'smooth'}) }
+});
+$('#proyectos').addEventListener('keydown', e => {
+  const r = e.target.closest('.rail');
+  if (r && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){ e.preventDefault(); r.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .8, behavior:'smooth'}) }
+});
+
+/* tira horizontal fijada */
+const tira = $('#tira'), track = $('#track'), big = $('#bigText'), sticker = $('.sticker');
+let over = 0;
+function sizeStrip(){
+  over = Math.max(0, track.scrollWidth - innerWidth);
+  tira.style.height = (innerHeight + over + innerHeight * .4) + 'px';
+  onScroll();
+}
+
+/* manifiesto: palabras que se encienden */
+const st = $('#statement');
+st.innerHTML = st.textContent.split(' ').map(x => `<span>${esc(x)}</span>`).join(' ');
+const words = st.querySelectorAll('span');
+
+function onScroll(){
+  const r = tira.getBoundingClientRect(), len = tira.offsetHeight - innerHeight;
+  const k = Math.min(1, Math.max(0, -r.top / (len || 1)));
+  track.style.transform = `translateX(${-k * over}px)`;
+  big.style.transform = `translateX(${-k * (big.scrollWidth - innerWidth) * .6}px)`;
+
+  const s = $('#manifiesto').getBoundingClientRect();
+  const q = Math.min(1, Math.max(0, (innerHeight - s.top) / (s.height * .9)));
+  words.forEach((w,i) => w.style.opacity = i < q * words.length * 1.2 ? 1 : .15);
+
+  // el sticker desaparece cuando el Índice llega a su altura
+  const off = $('#indice').getBoundingClientRect().top < innerHeight - 10 - sticker.offsetHeight;
+  if (off !== sticker.classList.contains('off')){
+    sticker.classList.toggle('off', off);
+    sticker.tabIndex = off ? -1 : 0;
+    sticker.setAttribute('aria-hidden', off);
+  }
+}
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', sizeStrip);
+
+/* hero: líneas que se alternan */
+const lines = document.querySelectorAll('.lines .disp'); let li = 0;
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  setInterval(() => { lines[li].classList.remove('on'); li = (li + 1) % lines.length; lines[li].classList.add('on') }, 2200);
+
+/* menú */
+const burger = $('#burger');
+burger.onclick = () => { const o = document.body.classList.toggle('menu'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú') };
+$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { document.body.classList.remove('menu'); burger.setAttribute('aria-expanded', false) } });
+
+/* ---------- carga y actualización ---------- */
+let folders = [];
+function show(){
+  const projects = build(PROJECTS, folders);
+  const s = JSON.stringify(projects);
+  if (s !== sig){ sig = s; render(projects) }
+}
+async function refresh(){ folders = await readFolders(); show() }
+
+refresh()
+  .catch(e => { console.error(e); $('#list').innerHTML = '<li style="padding:20px 0">No se pudieron cargar los proyectos.</li>' })
+  .finally(() => {
+    if (CONFIG.API_KEY && CONFIG.REFRESH_SECONDS)
+      setInterval(() => { if (!document.hidden) refresh().catch(e => console.warn(e)) }, CONFIG.REFRESH_SECONDS * 1000);
+  });
+}
+</script>
+</body>
+</html>
