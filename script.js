@@ -43,25 +43,25 @@ const PURPOSE = {
 };
 
 const PROJECTS = [
-  {codigo:'AUD10001-1', nivel:'Proyecto I',   numero:'01', nombre:'INICIO',           descripcion:'Sección a cargo del Prof. Daniel Ferrera'},
-  {codigo:'AUD10001-2', nivel:'Proyecto I',   numero:'02', nombre:'EXPLORACIONES',    descripcion:'Sección a cargo de la docente Paula Ron'},
-  {codigo:'AUD20001-1', nivel:'Proyecto II',  numero:'03', nombre:'INFUSIONES',       descripcion:'Sección a cargo del Prof. Christian Basáez'},
-  {codigo:'AUD20001-2', nivel:'Proyecto II',  numero:'04', nombre:'RITUALES',         descripcion:'Sección a cargo de la Prof. Andrea Meza'},
-  {codigo:'AUD20001-3', nivel:'Proyecto II',  numero:'05', nombre:'MADERA',           descripcion:'Sección a cargo del Prof. Mauricio Vico'},
-  {codigo:'AUD30001-1', nivel:'Proyecto III', numero:'06', nombre:'LETREROS',         descripcion:'Sección a cargo de la Prof. Simoné Malacchini'},
-  {codigo:'AUD30001-2', nivel:'Proyecto III', numero:'07', nombre:'CARTONES',         descripcion:'Sección a cargo de la Prof. Macarena Becas'},
-  {codigo:'AUD40001-1', nivel:'Proyecto IV',  numero:'08', nombre:'VITRALES',         descripcion:'Sección a cargo del Prof. René Perea'},
-  {codigo:'AUD40001-2', nivel:'Proyecto IV',  numero:'09', nombre:'OFICIOS',          descripcion:'Sección a cargo del docente Marcos Calderón'},
-  {codigo:'AUD40001-3', nivel:'Proyecto IV',  numero:'10', nombre:'ROTOSCOPIA',       descripcion:'Sección a cargo del docente Ricardo Castro'},
-  {codigo:'AUD40001-4', nivel:'Proyecto IV',  numero:'11', nombre:'CONTENEDORES',     descripcion:'Sección a cargo de la Prof. Clarisa Menteguiaga'},
-  {codigo:'AUD5I001-1', nivel:'Proyecto V',   numero:'12', nombre:'INDUMENTARIA',     descripcion:'Sección a cargo de la docente Paulina Mella'},
-  {codigo:'AUD5I001-2', nivel:'Proyecto V',   numero:'13', nombre:'BURRITOS',         descripcion:'Sección a cargo del Prof. Sergio Donoso'},
-  {codigo:'AUD5V001-1', nivel:'Proyecto V',   numero:'14', nombre:'CIENCIA ANIMADA',  descripcion:'Sección a cargo del Prof. Sebastián Pagueguy'},
-  {codigo:'AUD6I001-1', nivel:'Proyecto VI',  numero:'15', nombre:'SINGULAR COFFEE',  descripcion:'Sección a cargo del docente Carlos Román'},
-  {codigo:'AUD6V001-1', nivel:'Proyecto VI',  numero:'15', nombre:'ORGANIZACIONES',   descripcion:'Sección a cargo de la docente Mariana Muñoz'},
-  {codigo:'AUD7I001-1', nivel:'Proyecto VII', numero:'16', nombre:'JUEGOS',           descripcion:'Sección a cargo de la docente Patricia Campos'},
+  {codigo:'AUD10001-1', nivel:'Proyecto I',   numero:'01', nombre:'INICIO',            descripcion:'Sección a cargo del Prof. Daniel Ferrera'},
+  {codigo:'AUD10001-2', nivel:'Proyecto I',   numero:'02', nombre:'EXPLORACIONES',     descripcion:'Sección a cargo de la docente Paula Ron'},
+  {codigo:'AUD20001-1', nivel:'Proyecto II',  numero:'03', nombre:'INFUSIONES',        descripcion:'Sección a cargo del Prof. Christian Basáez'},
+  {codigo:'AUD20001-2', nivel:'Proyecto II',  numero:'04', nombre:'RITUALES',          descripcion:'Sección a cargo de la Prof. Andrea Meza'},
+  {codigo:'AUD20001-3', nivel:'Proyecto II',  numero:'05', nombre:'MADERA',            descripcion:'Sección a cargo del Prof. Mauricio Vico'},
+  {codigo:'AUD30001-1', nivel:'Proyecto III', numero:'06', nombre:'LETREROS',          descripcion:'Sección a cargo de la Prof. Simoné Malacchini'},
+  {codigo:'AUD30001-2', nivel:'Proyecto III', numero:'07', nombre:'CARTONES',          descripcion:'Sección a cargo de la Prof. Macarena Becas'},
+  {codigo:'AUD40001-1', nivel:'Proyecto IV',  numero:'08', nombre:'VITRALES',          descripcion:'Sección a cargo del Prof. René Perea'},
+  {codigo:'AUD40001-2', nivel:'Proyecto IV',  numero:'09', nombre:'OFICIOS',           descripcion:'Sección a cargo del docente Marcos Calderón'},
+  {codigo:'AUD40001-3', nivel:'Proyecto IV',  numero:'10', nombre:'ROTOSCOPIA',        descripcion:'Sección a cargo del docente Ricardo Castro'},
+  {codigo:'AUD40001-4', nivel:'Proyecto IV',  numero:'11', nombre:'CONTENEDORES',      descripcion:'Sección a cargo de la Prof. Clarisa Menteguiaga'},
+  {codigo:'AUD5I001-1', nivel:'Proyecto V',   numero:'12', nombre:'INDUMENTARIA',      descripcion:'Sección a cargo de la docente Paulina Mella'},
+  {codigo:'AUD5I001-2', nivel:'Proyecto V',   numero:'13', nombre:'BURRITOS',          descripcion:'Sección a cargo del Prof. Sergio Donoso'},
+  {codigo:'AUD5V001-1', nivel:'Proyecto V',   numero:'14', nombre:'CIENCIA ANIMADA',   descripcion:'Sección a cargo del Prof. Sebastián Pagueguy'},
+  {codigo:'AUD6I001-1', nivel:'Proyecto VI',  numero:'15', nombre:'SINGULAR COFFEE',   descripcion:'Sección a cargo del docente Carlos Román'},
+  {codigo:'AUD6V001-1', nivel:'Proyecto VI',  numero:'15', nombre:'ORGANIZACIONES',    descripcion:'Sección a cargo de la docente Mariana Muñoz'},
+  {codigo:'AUD7I001-1', nivel:'Proyecto VII', numero:'16', nombre:'JUEGOS',            descripcion:'Sección a cargo de la docente Patricia Campos'},
   {codigo:'AUD7I001-2', nivel:'Proyecto VII', numero:'17', nombre:'ELECTRO-MOVILIDAD', descripcion:'Sección a cargo del Prof. Mauricio Tapia'},
-  {codigo:'AUD7V001-1', nivel:'Proyecto VII', numero:'18', nombre:'VINOS Y OTROS', descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
+  {codigo:'AUD7V001-1', nivel:'Proyecto VII', numero:'18', nombre:'VINOS',             descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
 ];
 
 /* Copia de respaldo de las carpetas con fotos (revisada en Drive el 18-12-2026, 22:45).
