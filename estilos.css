@@ -14,7 +14,8 @@
   --disp:"Archivo","Arial Narrow",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --pad:clamp(16px,4vw,56px);
-  --titular:clamp(38px,6.2vw,104px);   /* portada y manifiesto */
+  --titular:clamp(38px,6.2vw,104px);   /* líneas de la portada */
+  --seccion:clamp(56px,10vw,150px);    /* títulos de sección (Índice) y manifiesto */
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -58,7 +59,7 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 
 /* ===== Manifiesto ===== */
 #manifiesto{padding:18vh var(--pad);min-height:90vh;display:grid;place-items:center}
-#manifiesto h2{font-size:var(--titular);text-align:center;margin:0}
+#manifiesto h2{font-size:var(--seccion);text-align:center;margin:0}
 #manifiesto h2 .w{opacity:.15;transition:opacity .25s}
 #manifiesto p{max-width:60ch;margin:48px auto 0;text-align:center;color:var(--mute)}
 
@@ -80,7 +81,7 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 /* ===== Índice ===== */
 #indice{padding:16vh var(--pad) 10vh;max-width:1400px;margin:auto}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
-.head h2{font-size:clamp(56px,10vw,150px);margin:0}
+.head h2{font-size:var(--seccion);margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{min-height:44px;padding:0 16px;background:transparent;border:1px solid #3a3a3a;font-size:14px}
 .filters button[aria-pressed=true]{background:var(--lime);color:var(--black);border-color:var(--lime)}
