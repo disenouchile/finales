@@ -8,50 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* ===== Base ===== */
-@property --h{syntax:"<number>";inherits:true;initial-value:70}
-@keyframes tono{from{--h:0}to{--h:360}}
-:root{
-  --bg:#0a0a0a; --ink:#f4f4f0; --dim:#2b2b2b; --mute:#8a8a85;
-  /* Verde HSB 70° 43% 99% = HSL 70° 95,5% 77,7%. El tono (--h) da la vuelta completa cada 20 s. */
-  --lime:hsl(var(--h) 95.5% 77.7%); --paper:#fbfbf7; --black:#111;
-  animation:tono 20s linear infinite;
-  --disp:"Archivo","Arial Narrow",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --pad:clamp(16px,4vw,56px);
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--mono);overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{display:block;max-width:100%}
-button{font:inherit;color:inherit;cursor:pointer}
-.disp{font-family:var(--disp);font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--black);color:var(--paper);border:1px solid #333;font:700 15px var(--mono);cursor:pointer;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-<!-- ===== Header ===== -->
-<style>
-#top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad)}
-.logo{display:grid;font:800 19px/.9 var(--disp);font-stretch:62%;text-decoration:none;text-transform:uppercase;color:var(--ink)}
-.logo span:nth-child(2){padding-left:9px;rotate:-6deg}
-.logo span:nth-child(3){rotate:6deg}
-.icon{width:46px;height:46px;display:grid;place-items:center;background:var(--black);border:1px solid #333}
-.icon i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor;transition:.3s}
-body.menu .icon i{box-shadow:none;transform:rotate(45deg)}
-body.menu .icon i::after{content:"";display:block;width:18px;height:2px;background:currentColor;transform:rotate(90deg)}
-#nav{position:fixed;inset:0;z-index:40;background:var(--black);display:grid;align-content:center;padding:var(--pad);clip-path:circle(0 at calc(100% - 60px) 43px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
-#nav a{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2a2a2a;padding:10px 0;text-decoration:none;font-size:clamp(48px,10vw,120px)}
-#nav a:hover{color:var(--lime)}
-#nav a small{font:400 14px var(--mono);color:var(--mute)}
-</style>
+<!-- ===== Encabezado ===== -->
 <header id="top">
   <a class="logo" href="#inicio" aria-label="Inicio"><span>Di</span><span>se</span><span>ño</span></a>
   <div class="tools">
@@ -65,20 +26,7 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
   <a class="disp" href="#pie">Créditos <small>↓</small></a>
 </nav>
 
-<!-- ===== Hero ===== -->
-<style>
-#inicio{position:relative;min-height:100svh;display:grid;place-content:center;padding:120px var(--pad) 80px;text-align:center;overflow:hidden}
-#inicio::after{content:"";position:absolute;inset:0;z-index:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
-.lines{position:relative;z-index:1}
-.lines .disp{display:block;font-size:clamp(38px,6.2vw,104px);color:var(--dim);filter:blur(2.5px);transition:color .6s,filter .6s}
-.lines .disp.on{color:var(--ink);filter:none}
-.sticker{position:fixed;left:50%;bottom:10px;translate:-50% 0;z-index:35;width:clamp(150px,17vw,230px);aspect-ratio:1;border-radius:50%;background:var(--lime);color:var(--black);display:grid;place-items:center;text-decoration:none;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:scale .3s,opacity .4s,translate .4s}
-.sticker:hover{scale:1.06}
-.sticker.off{opacity:0;translate:-50% 40%;pointer-events:none}
-.sticker svg{position:absolute;inset:8%;width:84%;height:84%;animation:spin 18s linear infinite}
-.sticker b{font:700 16px/1.2 var(--mono);text-align:center}
-@keyframes spin{to{rotate:360deg}}
-</style>
+<!-- ===== Portada ===== -->
 <section id="inicio">
   <h1 class="lines" aria-label="Diseño en la Universidad de Chile. Entregas finales. Segundo semestre de 2026.">
     <span class="disp on">Diseño en la Universidad de Chile.</span>
@@ -86,18 +34,12 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
     <span class="disp">Segundo semestre de 2026.</span>
   </h1>
   <a class="sticker" href="#indice" aria-label="Ver entregas">
-    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="2"><textPath href="#c">DISEÑO · UCH · 14 Y 15 DE DICIEMBRE DE 2026</textPath></text></svg>
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" letter-spacing="2"><textPath href="#c"> · DISEÑO · UCH · 14 Y 15 DE DICIEMBRE DE 2026</textPath></text></svg>
     <b>Ver<br>entregas</b>
   </a>
 </section>
 
-<!-- ===== Statement ===== -->
-<style>
-#manifiesto{padding:18vh var(--pad);min-height:90vh;display:grid;place-items:center}
-#manifiesto h2{font-size:clamp(36px,6vw,96px);text-align:center;max-width:14ch;margin:0}
-#manifiesto h2 span{opacity:.15;transition:opacity .25s}
-#manifiesto p{max-width:60ch;margin:48px auto 0;text-align:center;color:var(--mute)}
-</style>
+<!-- ===== Manifiesto ===== -->
 <section id="manifiesto">
   <div>
     <h2 class="disp" id="statement">EVALUAR, CREAR, GESTIONAR Y SISTEMATIZAR.</h2>
@@ -105,22 +47,7 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
   </div>
 </section>
 
-<!-- ===== Horizontal strip ===== -->
-<style>
-#tira{position:relative}
-#tira .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
-#tira .big{position:absolute;top:12vh;left:0;white-space:nowrap;font-size:clamp(120px,26vw,420px);will-change:transform}
-#track{position:relative;display:flex;gap:18px;padding:0 var(--pad);margin-top:18vh;will-change:transform}
-.card{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:1;position:relative;overflow:hidden;background:#1a1a1a;border:1px solid #000;text-decoration:none}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover img{transform:scale(1.06)}
-.card.empty{background:#1e1e1e;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
-.card.empty:nth-child(even){background:#262626}
-.card .cn{font-size:13px;color:var(--mute)}
-.card .ct{font-size:clamp(28px,3vw,44px)}
-.card .tag{position:absolute;left:50%;bottom:16%;translate:-50% 0;rotate:-6deg;background:var(--paper);color:var(--black);padding:8px 14px;font:700 13px var(--mono);letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .3s}
-.card:hover .tag,.card:focus-visible .tag{opacity:1}
-</style>
+<!-- ===== Franja de portadas ===== -->
 <section id="tira" aria-label="Portadas">
   <div class="pin">
     <div class="big disp" id="bigText" aria-hidden="true">Entregas 2026·2 — Entregas 2026·2 —</div>
@@ -128,23 +55,7 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
   </div>
 </section>
 
-<!-- ===== Index ===== -->
-<style>
-#indice{padding:16vh var(--pad) 10vh;max-width:1400px;margin:auto}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
-.head h2{font-size:clamp(56px,10vw,150px);margin:0}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:44px;padding:0 16px;background:transparent;border:1px solid #3a3a3a;font-size:14px}
-.filters button[aria-pressed=true]{background:var(--lime);color:var(--black);border-color:var(--lime)}
-#list{list-style:none;margin:0;padding:0;border-top:1px solid #2a2a2a}
-#list a{display:grid;grid-template-columns:4ch minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid #2a2a2a;text-decoration:none;transition:padding .3s,color .3s}
-#list a:hover{padding-inline:14px;color:var(--lime)}
-#list .n{color:var(--mute);font-size:14px}
-#list .t{font-size:clamp(30px,4.6vw,64px)}
-#list .m{font-size:13px;color:var(--mute);text-align:right}
-#peek{position:fixed;z-index:30;width:260px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;opacity:0;rotate:4deg;transition:opacity .2s;box-shadow:0 20px 60px #000}
-@media(max-width:640px){#list a{grid-template-columns:3ch minmax(0,1fr)}#list .m{grid-column:2;text-align:left}}
-</style>
+<!-- ===== Índice ===== -->
 <section id="indice">
   <div class="head">
     <h2 class="disp">Índice</h2>
@@ -154,55 +65,10 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 </section>
 <img id="peek" alt="">
 
-<!-- ===== Projects ===== -->
-<style>
-#proyectos{padding:0 0 10vh}
-.proj{padding:12vh var(--pad);border-top:1px solid #222;max-width:1600px;margin:auto}
-.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;margin-bottom:48px}
-.ph .num{font:800 clamp(80px,13vw,200px)/.8 var(--disp);font-stretch:62%;color:var(--lime)}
-.ph h3{font-size:clamp(48px,8.5vw,140px);margin:0;overflow-wrap:break-word;hyphens:auto}
-@media(max-width:640px){.ph{grid-template-columns:minmax(0,1fr)}.ph h3{font-size:clamp(44px,14vw,90px)}}
-.tags{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
-.tags span{border:1px solid #3a3a3a;padding:6px 12px;font-size:13px}
-.tags span:first-child{background:var(--paper);color:var(--black);border-color:var(--paper);font-weight:700}
-.pb{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:900px){.pb{grid-template-columns:minmax(0,1fr)}}
-.ticket{position:sticky;top:100px;background:var(--paper);color:var(--black);padding:34px 28px;rotate:-1.2deg;font-size:15px;line-height:1.6;
-  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;
-          mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
-@media(max-width:900px){.ticket{position:static}}
-.ticket h4{margin:0 0 12px;font-size:15px}
-.ticket p{margin:0 0 14px}
-.ticket .label{font-size:12px;color:#777;margin:0 0 4px}
-.ticket .purpose{font-weight:700}
-.ticket .empty{color:#888;font-size:13px}
-.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed #aaa;font-size:13px}
-.ticket dt{color:#777}.ticket dd{margin:0}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
-.rail::-webkit-scrollbar{display:none}
-.rail figure{flex:none;scroll-snap-align:start;margin:0;background:#161616;height:clamp(340px,62vh,680px);aspect-ratio:var(--ar,2/3);overflow:hidden}
-.rail .hold{flex:none;height:clamp(340px,62vh,680px);aspect-ratio:2/3;background:#1e1e1e;padding:16px;display:flex;align-items:flex-end;font-size:13px;color:var(--mute)}
-.rail .hold:nth-child(even){aspect-ratio:3/4;background:#262626}
-.rail img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .6s;opacity:0}
-.rail img.ok{opacity:1}
-.gnav{display:flex;align-items:center;gap:8px;margin-top:16px}
-.gnav button{width:46px;height:46px;border:1px solid #3a3a3a;background:transparent;font-size:18px}
-.gnav button:hover{background:var(--lime);color:var(--black);border-color:var(--lime)}
-.gnav span{margin-left:auto;font-size:13px;color:var(--mute)}
-</style>
+<!-- ===== Proyectos ===== -->
 <section id="proyectos" aria-label="Proyectos"></section>
 
-<!-- ===== Footer ===== -->
-<style>
-#pie{background:var(--lime);color:var(--black);padding:22vh var(--pad) 24px;overflow:hidden}
-#pie h2{font-size:clamp(44px,7vw,110px);margin:0 0 18vh;max-width:16ch}
-#pie h2 a{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
-.links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-weight:700;font-size:15px}
-.links div{display:flex;flex-wrap:wrap;gap:10px}
-.links a{text-decoration:none}.links a:hover{text-decoration:underline}
-.mega{font-size:29vw;line-height:.82;margin:24px 0 0;text-align:center;white-space:nowrap}
-.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;margin-top:18px}
-</style>
+<!-- ===== Pie de página ===== -->
 <footer id="pie">
   <h2 class="disp">Llegaste al final. <a href="#indice">¿Volvemos a mirar?</a></h2>
   <div class="links">
@@ -541,8 +407,8 @@ function sizeStrip(){
 
 /* manifiesto: palabras que se encienden */
 const st = $('#statement');
-st.innerHTML = st.textContent.split(' ').map(x => `<span>${esc(x)}</span>`).join(' ');
-const words = st.querySelectorAll('span');
+st.innerHTML = st.textContent.trim().split(/\s+/).map(x => `<span class="w">${esc(x)}</span>`).join(' ');
+const words = st.querySelectorAll('.w');
 
 function onScroll(){
   const r = tira.getBoundingClientRect(), len = tira.offsetHeight - innerHeight;
