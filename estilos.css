@@ -68,15 +68,15 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 #tira .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
 #tira .big{position:absolute;top:12vh;left:0;white-space:nowrap;font-size:clamp(120px,26vw,420px);will-change:transform}
 #track{position:relative;display:flex;gap:18px;padding:0 var(--pad);margin-top:18vh;will-change:transform}
-.card{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:1;position:relative;overflow:hidden;background:#1a1a1a;border:1px solid #000;text-decoration:none}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover img{transform:scale(1.06)}
-.card.empty{background:#1e1e1e;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.card{flex:none;width:clamp(220px,26vw,360px);aspect-ratio:1;position:relative;overflow:hidden;background:#1e1e1e;border:1px solid #000;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
 .card.empty:nth-child(even){background:#262626}
-.card .cn{font-size:13px;color:var(--mute)}
-.card .ct{font-size:clamp(28px,3vw,44px)}
-.card .tag{position:absolute;left:50%;bottom:16%;translate:-50% 0;rotate:-6deg;background:var(--paper);color:var(--black);padding:8px 14px;font:700 13px var(--mono);letter-spacing:.04em;white-space:nowrap;opacity:0;transition:opacity .3s}
-.card:hover .tag,.card:focus-visible .tag{opacity:1}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.06)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 30%,transparent 45%,rgba(0,0,0,.75));pointer-events:none}   /* oscurece arriba y abajo para leer el texto sobre la foto */
+.card.empty::after{display:none}
+.card .cn,.card .ct{position:relative;z-index:1}
+.card .cn{font-size:13px;color:var(--ink)}
+.card .ct{font-size:clamp(28px,3vw,44px);color:var(--lime)}   /* mismo color que gira en el resto del sitio */
 
 /* ===== Índice ===== */
 #indice{padding:16vh var(--pad) 10vh;max-width:1400px;margin:auto}
