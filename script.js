@@ -35,7 +35,7 @@ const CONFIG = {
 
 const PURPOSE = {
   'Proyecto I':   'Despertar la mirada proyectual observando, definiendo y conceptualizando relaciones del entorno con representación integrada y diversa.',
-  'Proyecto II':  'Profundizar en la observación y problematización del contexto para conceptualizar y formalizar propuestas de baja complejidad en interfaz e interacción.',
+  'Proyecto II':  'Profundizar en la observación y problematización del contexto para conceptualizar y formalizar propuestas de diseño de interacción de baja complejidad.',
   'Proyecto III': 'Aplicar la metodología del diseño en contextos comunitarios para propuestas de complejidad baja-media con control básico de recursos y acercamiento a menciones.',
   'Proyecto IV':  'Consolidar la metodología y sus instrumentos en propuestas de complejidad media, comunitarias y multiescalares, con oficios, restricciones productivas y enfoque por mención.',
   'Proyecto V':   'Estructurar propuestas de complejidad media-alta en la mención, con énfasis morfológico y técnico, fundamentadas en contexto y validadas experimentalmente.',
