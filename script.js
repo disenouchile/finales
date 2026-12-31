@@ -40,7 +40,7 @@ const PURPOSE = {
   'Proyecto IV':  'Consolidar la metodología y sus instrumentos en propuestas de complejidad media, comunitarias y multiescalares, con oficios, restricciones productivas y enfoque por mención.',
   'Proyecto V':   'Estructurar propuestas de complejidad media-alta en la mención, con énfasis morfológico y técnico, fundamentadas en contexto y validadas experimentalmente.',
   'Proyecto VI':  'Estructurar propuestas de alta complejidad en la mención, con impacto social y cultural y factibilidad técnica, productiva y económica validada en entornos reales.',
-  'Proyecto VII': 'Estructurar propuestas de alta complejidad en la mención, con énfasis comunicacional y estratégico, gestión multidisciplinaria, documentación técnica y ética profesional.'
+  'Proyecto VII': 'Integrar, en propuestas de alta complejidad en la mención, valor social, cultural y ambiental con factibilidad validada y una lectura crítica y realista del mercado.'
 };
 
 const PROJECTS = [
