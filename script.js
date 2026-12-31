@@ -32,19 +32,20 @@ const CONFIG = {
      Campos opcionales: proposito (reemplaza el del nivel solo en ese
      proyecto) y estudiantes.
    ===================================================================== */
+
 const PURPOSE = {
-  'Proyecto I':   'Desarrollar la observación, definición y conceptualización de relaciones presentes en el entorno mediante herramientas de representación propias del diseño.',
-  'Proyecto II':  'Profundizar en la observación y problematización del contexto, conceptualizando propuestas de baja complejidad enfocadas en la interfaz y la interacción.',
-  'Proyecto III': 'Aplicar la metodología del diseño y sus especialidades, integrando contexto, usuario, problema, requerimientos y restricciones en el planteamiento de propuestas.',
-  'Proyecto IV':  'Profundizar en los instrumentos de la metodología del diseño para desarrollar propuestas de complejidad media en contextos multiescalares con restricciones productivas básicas.',
-  'Proyecto V':   'Estructurar proyectos y propuestas de complejidad media-alta con énfasis en la morfología y la técnica, asegurando factibilidad tecnológica-productiva en su contexto.',
-  'Proyecto VI':  'Estructurar proyectos y propuestas de alta complejidad con énfasis en la ciencia y la tecnología, asegurando factibilidad técnica, productiva y económica en su contexto.',
-  'Proyecto VII': 'Estructurar proyectos y propuestas de alta complejidad con énfasis en la comunicación y la estrategia, integrando su gestión y factibilidad en un escenario profesional real.'
+  'Proyecto I':   'Despertar la mirada proyectual observando, definiendo y conceptualizando relaciones del entorno con representación integrada y diversa.',
+  'Proyecto II':  'Profundizar en la observación y problematización del contexto para conceptualizar y formalizar propuestas de baja complejidad en interfaz e interacción.',
+  'Proyecto III': 'Aplicar la metodología del diseño en contextos comunitarios para propuestas de complejidad baja-media con control básico de recursos y acercamiento a menciones.',
+  'Proyecto IV':  'Consolidar la metodología y sus instrumentos en propuestas de complejidad media, comunitarias y multiescalares, con oficios, restricciones productivas y enfoque por mención.',
+  'Proyecto V':   'Estructurar propuestas de complejidad media-alta en la mención, con énfasis morfológico y técnico, fundamentadas en contexto y validadas experimentalmente.',
+  'Proyecto VI':  'Estructurar propuestas de alta complejidad en la mención, con impacto social y cultural y factibilidad técnica, productiva y económica validada en entornos reales.',
+  'Proyecto VII': 'Estructurar propuestas de alta complejidad en la mención, con énfasis comunicacional y estratégico, gestión multidisciplinaria, documentación técnica y ética profesional.'
 };
 
 const PROJECTS = [
   {codigo:'AUD10001-1', nivel:'Proyecto I',   numero:'01', nombre:'INICIO',           descripcion:'Sección a cargo del Prof. Daniel Ferrera'},
-  {codigo:'AUD10001-2', nivel:'Proyecto I',   numero:'02', nombre:'EXPLORACIONES',    descripcion:'Sección a cargo de la docente Paula Ron'},
+  {codigo:'AUD10001-2', nivel:'Proyecto I',   numero:'02', nombre:'MONÓCULOS',        descripcion:'Sección a cargo de la docente Paula Ron'},
   {codigo:'AUD20001-1', nivel:'Proyecto II',  numero:'03', nombre:'INFUSIONES',       descripcion:'Sección a cargo del Prof. Christian Basáez'},
   {codigo:'AUD20001-2', nivel:'Proyecto II',  numero:'04', nombre:'RITUALES',         descripcion:'Sección a cargo de la Prof. Andrea Meza'},
   {codigo:'AUD20001-3', nivel:'Proyecto II',  numero:'05', nombre:'MADERA',           descripcion:'Sección a cargo del Prof. Mauricio Vico'},
@@ -61,7 +62,7 @@ const PROJECTS = [
   {codigo:'AUD6V001-1', nivel:'Proyecto VI',  numero:'15', nombre:'ORGANIZACIONES',   descripcion:'Sección a cargo de la docente Mariana Muñoz'},
   {codigo:'AUD7I001-1', nivel:'Proyecto VII', numero:'16', nombre:'JUEGOS',           descripcion:'Sección a cargo de la docente Patricia Campos'},
   {codigo:'AUD7I001-2', nivel:'Proyecto VII', numero:'17', nombre:'ELECTRO-MOVILIDAD', descripcion:'Sección a cargo del Prof. Mauricio Tapia'},
-  {codigo:'AUD7V001-1', nivel:'Proyecto VII', numero:'18', nombre:'VINOS', descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
+  {codigo:'AUD7V001-1', nivel:'Proyecto VII', numero:'18', nombre:'VINOS',            descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
 ];
 
 /* Copia de respaldo de las carpetas con fotos (revisada en Drive el 18-12-2026, 22:45).
