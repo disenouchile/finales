@@ -59,10 +59,10 @@ const PROJECTS = [
   {codigo:'AUD5I001-2',     nivel:'Proyecto V',     numero:'13', nombre:'ANDADOR',                  descripcion:'Sección a cargo del Prof. Sergio Donoso'},
   {codigo:'AUD5V001-1',     nivel:'Proyecto V',     numero:'14', nombre:'CIENCIA ANIMADA',          descripcion:'Sección a cargo del Prof. Sebastián Pagueguy'},
   {codigo:'AUD6I001-1',     nivel:'Proyecto VI',    numero:'15', nombre:'SINGULAR COFFEE',          descripcion:'Sección a cargo del docente Carlos Román'},
-  {codigo:'AUD6V001-1',     nivel:'Proyecto VI',    numero:'15', nombre:'ORGANIZACIONES',           descripcion:'Sección a cargo de la docente Mariana Muñoz'},
-  {codigo:'AUD7I001-1',     nivel:'Proyecto VII',   numero:'16', nombre:'JUEGOS',                   descripcion:'Sección a cargo de la docente Patricia Campos'},
-  {codigo:'AUD7I001-2',     nivel:'Proyecto VII',   numero:'17', nombre:'ELECTRO-MOVILIDAD',        descripcion:'Sección a cargo del Prof. Mauricio Tapia'},
-  {codigo:'AUD7V001-1',     nivel:'Proyecto VII',   numero:'18', nombre:'VINOS',                    descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
+  {codigo:'AUD6V001-1',     nivel:'Proyecto VI',    numero:'16', nombre:'ORGANIZACIONES',           descripcion:'Sección a cargo de la docente Mariana Muñoz'},
+  {codigo:'AUD7I001-1',     nivel:'Proyecto VII',   numero:'17', nombre:'JUEGOS',                   descripcion:'Sección a cargo de la docente Patricia Campos'},
+  {codigo:'AUD7I001-2',     nivel:'Proyecto VII',   numero:'18', nombre:'ELECTRO-MOVILIDAD',        descripcion:'Sección a cargo del Prof. Mauricio Tapia'},
+  {codigo:'AUD7V001-1',     nivel:'Proyecto VII',   numero:'19', nombre:'VINOS',                    descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
 ];
 
 /* Copia de respaldo de las carpetas con fotos (revisada en Drive el 18-12-2026, 22:45).
