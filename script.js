@@ -34,13 +34,13 @@ const CONFIG = {
    ===================================================================== */
 
 const PURPOSE = {
-  'Proyecto I':   'Despertar la mirada proyectual observando, conceptualizando y representando relaciones del entorno, con respeto por la diversidad.',
-  'Proyecto II':  'Problematizar prácticas cotidianas para formalizar artefactos de baja complejidad que articulen la interacción entre personas, acciones y significados.',
-  'Proyecto III': 'Aplicar la metodología del diseño para detectar necesidades y comunicar propuestas de complejidad baja-media, con control básico de recursos.',
-  'Proyecto IV':  'Consolidar la metodología del diseño en propuestas multiescalares de complejidad media, incorporando oficios, restricciones productivas y gestión de recursos.',
-  'Proyecto V':   'Desarrollar propuestas de complejidad media-alta, con énfasis en morfología y técnica, fundamentadas en investigación y validadas experimentalmente.',
-  'Proyecto VI':  'Desarrollar propuestas de alta complejidad, con factibilidad técnica, productiva y económica validada en entornos reales.',
-  'Proyecto VII': 'Consolidar el desarrollo de propuestas de alta complejidad y factibilidad integral, incorporando documentación técnica ejecutable y defensa ante contrapartes externas, como antesala de la Práctica Laboral.'
+  'Proyecto I':   'Aprender a mirar: observar, conceptualizar y representar relaciones entre personas y entornos para concebir sistemas visuales y objetuales simples, con respeto por la diversidad.',
+  'Proyecto II':  'Diseñar la relación: problematizar contextos y prácticas cotidianas para detectar necesidades y formalizar artefactos, interacciones y sistemas comunicacionales de baja complejidad entre distintos actores.',
+  'Proyecto III': 'El método: aplicar la metodología del diseño para detectar necesidades y plantear, junto a comunidades diversas, propuestas de complejidad baja-media con control básico de recursos.',
+  'Proyecto IV':  'Resolver el encargo: consolidar la metodología en propuestas de complejidad media para contextos comunitarios diversos y multiescalares, integrando oficios, restricciones productivas y control básico de recursos.',
+  'Proyecto V':   'Cómo se hace: desarrollar propuestas de complejidad media-alta, con énfasis en morfología y técnica, fundamentadas en investigación, validadas experimentalmente y con alta factibilidad tecnológico-productiva.',
+  'Proyecto VI':  'Por qué funciona: desarrollar propuestas de alta complejidad con enfoque sistémico, validando en entornos reales su desempeño, su impacto social y cultural, y su factibilidad.',
+  'Proyecto VII': 'Hacer que pase: consolidar y gestionar propuestas de alta complejidad con contrapartes externas multidisciplinarias, apertura a la retroalimentación, documentación ejecutable y factibilidad integral, como antesala de la Práctica Laboral.'
 };
    
 const PROJECTS = [
