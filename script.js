@@ -1,37 +1,21 @@
-/* =====================================================================
-   Entregas finales 2026·2 — Carrera de Diseño, Universidad de Chile
-   Script del sitio (lo carga index.html). Aquí están la configuración,
-   los textos de los proyectos y el funcionamiento de la página.
-   ===================================================================== */
+/*
+  Declaración de uso de inteligencia artificial
+
+  En la elaboración de este script se utilizaron herramientas de inteligencia
+  artificial generativa: Claude, de Anthropic. Estas fueron empleadas en la
+  generación, edición y revisión del código JavaScript, con el propósito de
+  implementar la lectura de las fotografías desde Google Drive, la construcción
+  de los bloques de cada proyecto y la interacción del sitio. Todo el contenido
+  fue revisado y validado por el autor, quien asume plena responsabilidad sobre
+  el trabajo presentado.
+*/
+
 {
-/* =====================================================================
-   CONFIGURACIÓN
-   - API_KEY: clave de la API de Google Drive (Google Cloud Console).
-     Sin clave, el sitio muestra las fotos de FOLDERS_COPY, más abajo.
-   - ROOT_FOLDER_ID: carpeta que contiene una subcarpeta por proyecto.
-   - REFRESH_SECONDS: con API_KEY, cada cuánto se vuelven a revisar las
-     carpetas para mostrar fotos nuevas sin recargar la página.
-   ===================================================================== */
 const CONFIG = {
   API_KEY: 'AIzaSyD-2SWPdAJJ3EqTU7S4Yb8i-r7mdfbALHc',
   ROOT_FOLDER_ID: '1dacQvPqcHzWvqYaDL1x7a6xLs3THraPi',
   REFRESH_SECONDS: 60
 };
-
-/* =====================================================================
-   TEXTOS DE LA PÁGINA (tomados de la planilla el 18-12-2026)
-   Edítalos directamente aquí.
-   - PURPOSE: propósito formativo de cada nivel; se muestra en todos los
-     proyectos de ese nivel.
-   - PROJECTS: un bloque por proyecto, ordenado por "numero".
-       codigo       inicio del nombre de su carpeta en Drive (de ahí salen las fotos)
-       nivel        debe coincidir con una clave de PURPOSE; también arma los filtros
-       numero       número grande del bloque y orden en el índice
-       nombre       título del bloque
-       descripcion  texto bajo el propósito
-     Campos opcionales: proposito (reemplaza el del nivel solo en ese
-     proyecto) y estudiantes.
-   ===================================================================== */
 
 const PURPOSE = {
   'Proyecto I':   'Aprender a mirar: observar, conceptualizar y representar relaciones entre personas y entornos para concebir sistemas visuales y objetuales simples, con respeto por la diversidad.',
@@ -42,7 +26,7 @@ const PURPOSE = {
   'Proyecto VI':  'Por qué funciona: desarrollar propuestas de alta complejidad con enfoque sistémico, validando en entornos reales su desempeño, su impacto social y cultural, y su factibilidad.',
   'Proyecto VII': 'Hacer que pase: consolidar y gestionar propuestas de alta complejidad con contrapartes externas multidisciplinarias, apertura a la retroalimentación, documentación ejecutable y factibilidad integral, como antesala de la Práctica Laboral.'
 };
-   
+
 const PROJECTS = [
   {codigo:'AUD10001-1',     nivel:'Proyecto I',     numero:'01', nombre:'INICIO',                   descripcion:'Sección a cargo del Prof. Daniel Ferrera'},
   {codigo:'AUD10001-2',     nivel:'Proyecto I',     numero:'02', nombre:'MONÓCULOS',                descripcion:'Sección a cargo de la docente Paula Ron'},
@@ -65,9 +49,6 @@ const PROJECTS = [
   {codigo:'AUD7V001-1',     nivel:'Proyecto VII',   numero:'19', nombre:'VINOS',                    descripcion:'Sección a cargo de la Prof. Gabriela Pradenas'}
 ];
 
-/* Copia de respaldo de las carpetas con fotos (revisada en Drive el 18-12-2026, 22:45).
-   Se usa solo si no hay API_KEY o si Drive no responde.
-   Las carpetas sin fotos no necesitan estar aquí: su bloque sale en gris. */
 const FOLDERS_COPY = [
   ['AUD10001-1--Proyecto-I--Ferrera','1d_IHxaLxG-bVydtu1Hwdt44tXvIKDio0',[
     ['01.jpg','1ZKXD3cc3w_MmlmCLMt9oaF3ERSEOtE6B']]],
@@ -93,24 +74,20 @@ const FOLDERS_COPY = [
     ['01.jpeg','1WRYTN-dkVL06Y-Upy-7Lve18D4IyfqNi'],['02.jpeg','17EuEeOfo5OBF2d7Zzoii_VaJEimjbqkd'],['03.jpeg','1YdbeDBBEBT_cljOLPxTJmbXTbDwp8VrX'],['04.jpeg','1MHR03STAOZy4Y26Vc-zKAqak3wQ7KY3Y'],['06.jpeg','1LdNSsgQ-GqK8KKzTBDKm1naBrbeMLeF8'],['07.jpeg','1zZk0p8yd58lNkMHGtZf7PkAArPt8g5rX'],['08.jpeg','1gZCjo_T0FaBhwnTXkta6B52VhzitqnIt'],['09.jpeg','1f3ysGcgSRdQoIZXwy9Z2cVa8ZJqF2qOl'],['10.jpeg','16SUsJ1adBw7QQBd_aUA-3kuOHfrQyJC6'],['30.jpeg','1iKc6fmUl6TN_5OIELE2IVKWou3ztuBCZ'],['31.jpeg','18YEI6Pgj_UUTqzCLLXp8Bm52nwPDXQ0Q'],['32.jpeg','1RumqikbdzqtrpxDc725g2VI0b5urn_R-'],['33.jpeg','1UojLJjt77Q5BnF9kelvEQiQwTT07AoSn'],['34.jpeg','1tFg5iGYQV5V7hQn_6hdOzAi3Potgu82o']]]
 ].map(([name,id,files]) => ({name, id, files: files.map(([name,id]) => ({name,id}))}));
 
-/* ---------- utilidades ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s_]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
 const codeOf = s => norm(String(s||'').split('--')[0]);
-/* Dos direcciones de Google para la misma foto. Si una falla (Google limita
-   las peticiones cuando se piden muchas fotos a la vez), se prueba la otra
-   y se reintenta con pausas crecientes. */
 const SOURCES = [
   (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`,
   (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`
 ];
 const RETRIES = 3;
-const bad = new Set();   // fotos que no cargaron: se quitan de la página
+const bad = new Set();
 const img = (id, w) => SOURCES[0](id, w);
 function retrying(im, id, w, onFail){
   let n = 0;
-  const t = im._load = (im._load || 0) + 1;      // ignora reintentos de una foto anterior
+  const t = im._load = (im._load || 0) + 1;
   im.onerror = () => {
     if (t !== im._load) return;
     if (++n > RETRIES){ im.onerror = null; im.removeAttribute('src'); onFail && onFail(); return }
@@ -120,9 +97,8 @@ function retrying(im, id, w, onFail){
 }
 const pad2 = n => String(n).padStart(2,'0');
 const IMG_RE = /\.(jpe?g|png|webp|gif)$/i;
-const HOLDS = 4;   // bloques grises por proyecto sin fotos
+const HOLDS = 4;
 
-/* ---------- lectura de datos ---------- */
 async function driveList(q){
   const out = []; let pageToken = '';
   do {
@@ -153,8 +129,6 @@ async function readFolders(){
   return FOLDERS_COPY;
 }
 
-/* Un bloque por proyecto, ordenado por "numero".
-   Las fotos se buscan en la carpeta cuyo nombre empieza con el mismo código. */
 function build(list, folders){
   const byCode = new Map(folders.map(f => [codeOf(f.name), f]));
   return list
@@ -174,7 +148,6 @@ function build(list, folders){
     });
 }
 
-/* ---------- render ---------- */
 let state = {projects: [], filter: ''}, sig = '';
 
 function ticketHTML(p){
@@ -244,19 +217,16 @@ function render(projects){
       </div>
     </article>`).join('');
 
-  // galerías: cada foto con reintentos; la que no carga se quita
   document.querySelectorAll('.rail img[data-id]').forEach(im => {
     const box = im.parentElement, p = state.projects[+im.closest('.proj').dataset.i];
     im.onload = () => { im.classList.add('ok'); if (im.naturalWidth) box.style.setProperty('--ar', `${im.naturalWidth}/${im.naturalHeight}`) };
     retrying(im, im.dataset.id, im.dataset.w, () => dropImage(p, im.dataset.id));
   });
-  // portadas de la franja: siempre la primera foto que sí carga
   projects.forEach(loadCover);
 
   applyFilter();
 }
 
-/* Quita una foto que no cargó y deja todo lo que depende de ella al día */
 function dropImage(p, id){
   if (bad.has(id)) return;
   bad.add(id);
@@ -276,12 +246,11 @@ function dropImage(p, id){
   sizeStrip();
 }
 
-/* Portada de la franja: carga la primera foto; si falla, pasa a la siguiente */
 function loadCover(p){
   const card = document.querySelector(`.card[data-i="${state.projects.indexOf(p)}"]`);
   if (!card) return;
   const first = p.images[0];
-  if (!first){                       // sin fotos: misma tarjeta, fondo gris
+  if (!first){
     card.classList.add('empty');
     card.querySelector('img')?.remove();
     return;
@@ -302,7 +271,6 @@ function applyFilter(){
   sizeStrip();
 }
 
-/* ---------- interacción (se enlaza una sola vez) ---------- */
 $('#filters').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   state.filter = b.dataset.f; applyFilter();
@@ -327,7 +295,6 @@ $('#proyectos').addEventListener('keydown', e => {
   if (r && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){ e.preventDefault(); r.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .8, behavior:'smooth'}) }
 });
 
-/* tira horizontal fijada */
 const tira = $('#tira'), track = $('#track'), big = $('#bigText'), sticker = $('.sticker');
 let over = 0;
 function sizeStrip(){
@@ -336,7 +303,6 @@ function sizeStrip(){
   onScroll();
 }
 
-/* manifiesto: palabras que se encienden */
 const st = $('#statement');
 st.innerHTML = st.textContent.trim().split(/\s+/).map(x => `<span class="w">${esc(x)}</span>`).join(' ');
 const words = st.querySelectorAll('.w');
@@ -351,7 +317,6 @@ function onScroll(){
   const q = Math.min(1, Math.max(0, (innerHeight - s.top) / (s.height * .9)));
   words.forEach((w,i) => w.style.opacity = i < q * words.length * 1.2 ? 1 : .15);
 
-  // el sticker desaparece cuando el Índice llega a su altura
   const off = $('#indice').getBoundingClientRect().top < innerHeight - 10 - sticker.offsetHeight;
   if (off !== sticker.classList.contains('off')){
     sticker.classList.toggle('off', off);
@@ -362,17 +327,14 @@ function onScroll(){
 addEventListener('scroll', onScroll, {passive:true});
 addEventListener('resize', sizeStrip);
 
-/* hero: líneas que se alternan */
 const lines = document.querySelectorAll('.lines .disp'); let li = 0;
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
   setInterval(() => { lines[li].classList.remove('on'); li = (li + 1) % lines.length; lines[li].classList.add('on') }, 2200);
 
-/* menú */
 const burger = $('#burger');
 burger.onclick = () => { const o = document.body.classList.toggle('menu'); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú') };
 $('#nav').addEventListener('click', e => { if (e.target.closest('a')) { document.body.classList.remove('menu'); burger.setAttribute('aria-expanded', false) } });
 
-/* ---------- carga y actualización ---------- */
 let folders = [];
 function show(){
   const projects = build(PROJECTS, folders);
