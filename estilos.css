@@ -1,21 +1,26 @@
-/* =====================================================================
-   Entregas finales 2026·2 — Carrera de Diseño, Universidad de Chile
-   Hoja de estilos única del sitio (la carga index.html).
-   ===================================================================== */
+/*
+  Declaración de uso de inteligencia artificial
 
-/* ===== Base ===== */
+  En la elaboración de esta hoja de estilos se utilizaron herramientas de
+  inteligencia artificial generativa: Claude, de Anthropic. Estas fueron
+  empleadas en la generación, edición y revisión del código CSS, con el
+  propósito de implementar y ajustar el diseño visual del sitio, su adaptación
+  a distintos tamaños de pantalla y su accesibilidad tipográfica. Todo el
+  contenido fue revisado y validado por el autor, quien asume plena
+  responsabilidad sobre el trabajo presentado.
+*/
+
 @property --h{syntax:"<number>";inherits:true;initial-value:70}
 @keyframes tono{from{--h:0}to{--h:360}}
 :root{
   --bg:#0a0a0a; --ink:#f4f4f0; --dim:#2b2b2b; --mute:#8a8a85;
-  /* Verde HSB 70° 43% 99% = HSL 70° 95,5% 77,7%. El tono (--h) da la vuelta completa cada 20 s. */
   --lime:hsl(var(--h) 95.5% 77.7%); --paper:#fbfbf7; --black:#111;
   animation:tono 20s linear infinite;
   --disp:"Archivo","Arial Narrow",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --pad:clamp(16px,4vw,56px);
-  --titular:clamp(38px,6.2vw,104px);   /* líneas de la portada */
-  --seccion:clamp(56px,10vw,150px);    /* títulos de sección (Índice) y manifiesto */
+  --titular:clamp(38px,6.2vw,104px);
+  --seccion:clamp(56px,10vw,150px);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -29,7 +34,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* ===== Encabezado ===== */
 #top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad)}
 .logo{display:grid;font:800 19px/.9 var(--disp);font-stretch:62%;text-decoration:none;text-transform:uppercase;color:var(--ink)}
 .logo span:nth-child(2){padding-left:9px;rotate:-6deg}
@@ -44,7 +48,6 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 #nav a:hover{color:var(--lime)}
 #nav a small{font:400 14px var(--mono);color:var(--mute)}
 
-/* ===== Portada ===== */
 #inicio{position:relative;min-height:100svh;display:grid;place-content:center;padding:120px var(--pad) 80px;text-align:center;overflow:hidden}
 #inicio::after{content:"";position:absolute;inset:0;z-index:0;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;pointer-events:none}
 .lines{position:relative;z-index:1}
@@ -55,15 +58,13 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 .sticker.off{opacity:0;translate:-50% 40%;pointer-events:none}
 .sticker svg{position:absolute;inset:8%;width:84%;height:84%;animation:spin 18s linear infinite}
 .sticker b{font:700 16px/1.2 var(--mono);text-align:center}
-@keyframes spin{to{rotate:-360deg}}   /* giro antihorario */
+@keyframes spin{to{rotate:-360deg}}
 
-/* ===== Manifiesto ===== */
 #manifiesto{padding:18vh var(--pad);min-height:90vh;display:grid;place-items:center}
 #manifiesto h2{font-size:var(--seccion);text-align:center;margin:0}
 #manifiesto h2 .w{opacity:.15;transition:opacity .25s}
 #manifiesto p{max-width:60ch;margin:48px auto 0;text-align:center;color:var(--mute)}
 
-/* ===== Franja de portadas ===== */
 #tira{position:relative}
 #tira .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-content:center}
 #tira .big{position:absolute;top:12vh;left:0;white-space:nowrap;font-size:clamp(120px,26vw,420px);will-change:transform}
@@ -72,13 +73,12 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 .card.empty:nth-child(even){background:#262626}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover img{transform:scale(1.06)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 30%,transparent 45%,rgba(0,0,0,.75));pointer-events:none}   /* oscurece arriba y abajo para leer el texto sobre la foto */
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 30%,transparent 45%,rgba(0,0,0,.75));pointer-events:none}
 .card.empty::after{display:none}
 .card .cn,.card .ct{position:relative;z-index:1}
 .card .cn{font-size:13px;color:var(--ink)}
-.card .ct{font-size:clamp(28px,3vw,44px);color:var(--lime)}   /* mismo color que gira en el resto del sitio */
+.card .ct{font-size:clamp(28px,3vw,44px);color:var(--lime)}
 
-/* ===== Índice ===== */
 #indice{padding:16vh var(--pad) 10vh;max-width:1400px;margin:auto}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
 .head h2{font-size:var(--seccion);margin:0}
@@ -94,14 +94,13 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 #peek{position:fixed;z-index:30;width:260px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;opacity:0;rotate:4deg;transition:opacity .2s;box-shadow:0 20px 60px #000}
 @media(max-width:640px){#list a{grid-template-columns:3ch minmax(0,1fr)}#list .m{grid-column:2;text-align:left}}
 
-/* ===== Proyectos ===== */
 #proyectos{padding:0 0 10vh}
 .proj{padding:12vh var(--pad);border-top:1px solid #222;max-width:1600px;margin:auto}
 .ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;margin-bottom:48px}
 .ph .num{font:800 clamp(80px,13vw,200px)/.8 var(--disp);font-stretch:62%;color:var(--lime)}
 .ph h3{font-size:clamp(48px,8.5vw,140px);margin:0;overflow-wrap:break-word;hyphens:auto}
 @media(max-width:640px){.ph{grid-template-columns:minmax(0,1fr)}.ph h3{font-size:clamp(44px,14vw,90px)}}
-@media(min-width:1000px){.ph .num{font-size:clamp(80px,11.5vw,176px)}.ph h3{font-size:clamp(48px,7.5vw,122px)}}   /* pantalla ancha: un poco más chicos */
+@media(min-width:1000px){.ph .num{font-size:clamp(80px,11.5vw,176px)}.ph h3{font-size:clamp(48px,7.5vw,122px)}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
 .tags span{border:1px solid #3a3a3a;padding:6px 12px;font-size:13px}
 .tags span:first-child{background:var(--paper);color:var(--black);border-color:var(--paper);font-weight:700}
@@ -114,7 +113,7 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 .ticket h4{margin:0 0 12px;font-size:.875rem}
 .ticket p{margin:0 0 14px}
 .ticket .purpose{font-weight:700}
-.ticket .desc{font-size:.75rem}   /* escala del ticket en rem (con 16px por defecto): nivel y propósito .875 = 14px, sección .75 = 12px, código .6875 = 11px */
+.ticket .desc{font-size:.75rem}
 .ticket .empty{color:#888;font-size:.75rem}
 .ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed #aaa;font-size:.6875rem}
 .ticket dt{color:#777}.ticket dd{margin:0}
@@ -130,7 +129,6 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 .gnav button:hover{background:var(--lime);color:var(--black);border-color:var(--lime)}
 .gnav span{margin-left:auto;font-size:13px;color:var(--mute)}
 
-/* ===== Pie de página ===== */
 #pie{background:var(--lime);color:var(--black);padding:22vh var(--pad) 24px;overflow:hidden}
 #pie h2{font-size:clamp(44px,7vw,110px);margin:0 0 18vh;max-width:16ch}
 #pie h2 a{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
