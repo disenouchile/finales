@@ -51,27 +51,35 @@ const PROJECTS = [
 
 const FOLDERS_COPY = [
   ['AUD10001-1--Proyecto-I--Ferrera','1d_IHxaLxG-bVydtu1Hwdt44tXvIKDio0',[
-    ['01.jpg','1ZKXD3cc3w_MmlmCLMt9oaF3ERSEOtE6B']]],
+    ['01.jpg','1ZKXD3cc3w_MmlmCLMt9oaF3ERSEOtE6B'],['02.jpg','13SXFbk_ukGKhRGEB-Qyz6g6mJDRs9GEA']]],
+  ['AUD10001-2--Proyecto-I--Ron','1MMCgKna7wFAsAk379Ahorw1ylZeI0C2a',[
+    ['01.jpg','1EabPhITKL1sucW-1zkt_Xys6DMxUMBD_'],['02.jpg','1WUVO5ju3ytn_O1NK-xQa6DgSF1TbOSEC'],['03.jpg','1wb9l08r56J1-0eYjEuqP2rZ0Z9AYvDK2']]],
   ['AUD20001-1--Proyecto-II--Basaez','1WVqCZof3gkxrJquFKOSjR2cPPxxTF0ld',[
-    ['01.jpg','11vJxnFKRzXRd_Y-LS_Z2AJzF58Wd0RaO'],['02.jpg','1blCDHZVWoxe3u_qaghthI6yc-yrSkrjM']]],
+    ['01.jpg','11vJxnFKRzXRd_Y-LS_Z2AJzF58Wd0RaO'],['02.jpg','1J--Y5Z0W138vRtAFR3iuQfCA89Q3Q8Kw'],['03.jpg','12mD7WJM7K0LCszS2q1b-1xGpm_FHfTxn']]],
   ['AUD20001-2--Proyecto-II--Meza','1eskvV-pWdNuGTSDlAs1SbhfzuC9lEtcF',[
-    ['01.jpg','1b9HZOmo3MAtiwjUWZoOvbVaOESwO82KR'],['02.jpg','1v-L704g3SyoXQ209MwgGdPYOJQyFXfDM'],['03.jpg','1WjJ0_hji4beooDGF-1CEB5X4Mt_3rjrb']]],
+    ['01.jpg','1BNm13h8RnWMu1HniXAzFKht9fgIZFn-v'],['02.jpg','1v-L704g3SyoXQ209MwgGdPYOJQyFXfDM'],['03.jpg','1WjJ0_hji4beooDGF-1CEB5X4Mt_3rjrb']]],
   ['AUD20001-3--Proyecto-II--Vico','1U77GGKXfjDfXiYAfW5NqSepmF-yeNuAw',[
-    ['01.jpg','1DVl7w69LXfnxTESL7WdQMxJADQAD-uyC']]],
+    ['01.jpg','1DVl7w69LXfnxTESL7WdQMxJADQAD-uyC'],['02.jpg','13jTljdSW37hUPwSP0fTAWRi99HSWgCKl']]],
+  ['AUD30001-1--Proyecto-III--Malacchini','1xYIFj2oMaSCTznX01scOnzIKq5FLXjGf',[
+    ['01.jpg','1Anvn1sdG_0hYfb8n86W6TzUc2ZUAfVqv']]],
   ['AUD40001-1--Proyecto-IV--Perea','1LjXlFd2dImGLw1-k5J1sYwHU2wfNeH2_',[
-    ['01.jpg','1CVOPUS92N2eW8ltCSsWwRqiF6OXArcM9']]],
+    ['01.jpg','1p5VEt4Kcds8m6keizBctTUhgn83e88Fn']]],
+  ['AUD40001-3--Proyecto-IV--Castro','1g-8UVPRzG6839NS05z7P4d1E1sDD41fO',[
+    ['01.jpg','19ZGsbnr2Ax9ccA7vLBEQPEzeQODVB7rk'],['02.jpg','1llqQfA67pRKZGvH0rrN0WdvYSqNGrUYG']]],
   ['AUD5I001-1--Proyecto-V--Mella','1VyJ1qVjcVRRbguElRILtbzEld2xHYz3f',[
     ['01.jpg','1N9rSf6b6V-b17nT-tkccuGFYNuaJbvuA'],['02.jpg','1WYxQze8S44j6dzFqY2V2CK1Hyh0aZUil'],['03.jpg','1TF-TPcYhL6sXEt_JLe4v2WJ5dNQNH1kr'],['04.jpg','1c5nQNGG7VbBH1AEnQjyrYN9enMX5kZUs'],['05.jpg','1UWOcufBtPiMr17meQOe8FBaXNf4UP1Zl'],['06.jpg','1SXYvoGb-IOf12xRAnC4kuLb8mI4-swiW'],['07.jpg','18xXgdcIFpPdEAYqwDnn91Tly8DdX8ogb']]],
   ['AUD5I001-2--Proyecto-V--Donoso','1TBbSEb3c9xL0Y9ge_ZkPOmcDh9UwKO60',[
     ['01.jpg','1TXZWHLlSywTWfPV2GrNYtVbnNPVIrZ9Z'],['02.jpg','1lfdDeWChkKZ_6nngoQRnS-Uk17DCmIh9'],['03.jpg','1dC_Kq-fi1FlWoZFJMJGbpN5zryE_67Hv'],['04.jpg','1k5UJgAFSYmRVzlkaAzLS7Ta6y6lt_Tix'],['05.jpg','1HBA5hq4mGNNXKCisfxCVn15pQWJBCiS2'],['06.jpg','1bpy-DPyNATv7D2wmKPHnHlE2k4kvKbcL'],['07.jpg','1H8nxftsaJOFDKpvdKVXItzp6iFhtsnrH'],['08.jpg','1VpC9ekoabj91V9MVkMIxaiM75YOizX4L'],['09.jpg','182yB8TMhvjrHxFQMZQD-trhkDYqvQAQR']]],
   ['AUD6I001-1--Proyecto-VI--Roman','1jXZn0qXJyJg5kNAn9VRAptW4qP3YfJd8',[
-    ['01.jpg','1SdE7FwHuEHiwpdZ8_LAdzAt_EnM8RqhF'],['02.jpg','1BgJVAl39gQePMPq2hNCA4xDrFtWIGamA'],['03.jpg','1PLt1IuhorH6OF5aZqo5wlq0vSHzlZFmh'],['04.jpg','1szzxeDSPkeWJ79Xhfmi_TZJgIajMieVp'],['05.jpg','1h96RDwWDFRucFN6CPVrPxjyyzJDwR-Nu'],['06.jpg','13NCQrkldcyEz47Z2uN8rkFuT10OO54Uo'],['07.jpg','19vO7IUJGc1-JARlW_ROouIlbxqCy3sdk']]],
+    ['01.jpg','1nCHOFVgA0fsd5TkxUQQNGZqLEapX2WyJ'],['02.jpg','1BgJVAl39gQePMPq2hNCA4xDrFtWIGamA'],['03.jpg','1PLt1IuhorH6OF5aZqo5wlq0vSHzlZFmh'],['04.jpg','1szzxeDSPkeWJ79Xhfmi_TZJgIajMieVp'],['05.jpg','1h96RDwWDFRucFN6CPVrPxjyyzJDwR-Nu'],['06.jpg','13NCQrkldcyEz47Z2uN8rkFuT10OO54Uo'],['07.jpg','19vO7IUJGc1-JARlW_ROouIlbxqCy3sdk'],['08.jpg','1SdE7FwHuEHiwpdZ8_LAdzAt_EnM8RqhF']]],
+  ['AUD6V001-1--Proyecto-VI--Munoz','1OoVf8Mq6OT9H-s4ZVfZbIkYGy7CJy3Fa',[
+    ['01.jpg','1L9vDoX90F684Kt9kr1zVF82E-epZkh2_'],['02.jpg','1TPZOdfz8FdD3d4rGSE4_70YDzGIQd69l'],['03.jpg','1PAIgZxWCSOORjCw4h31De4CRvT8l3Vfs'],['04.jpg','1VuU2ETB4C--d_5LuoW1XZRUTwxX9-BQt'],['05.jpg','1WJnGVsBUXSeLZH14MzUew2R3As4QGI6N'],['06.jpg','1Y1oIEncjjZyHUnXrTbcxqH_q6x_26sN7'],['07.jpg','1JBD-_YzHOxXDAtHTTbvuhZfDZTl3rnq4'],['08.jpg','1T8FpungWbEeRv__tPsEtE8gf75DGbiv4'],['09.jpg','1FEuXx4rrfsicH75Me2y7VDc4h10GWfA3'],['10.jpg','1QEVlyal9ORXwg_6_g4qsVUtPJVeXUM5n']]],
   ['AUD7I001-1--Proyecto-VII--Campos','1VgQv2q1KH66jcaovGlKqilD-zzdMx_LM',[
     ['01.jpg','1ibRdiCFVFJiapj5uGyATgQIE8eMdMv5G'],['02.jpg','1uyCJZDQzjKFK9Gp6X-6XgV1pjcHcWDo-'],['03.jpg','1myojYbrOksvuISin2LWF6Vuvs936myZM'],['04.jpg','1QQRjCXpT_hnr5xkBP8NIejRJKVag2xDO'],['05.jpg','1L8yxiU2B74e0ymy73zn5UshYHIAvxBm0'],['06.jpg','1SK-b1B91NW7ufsYIBwzyLNQYCwM4Q9oI']]],
   ['AUD7I001-2--Proyecto-VII--Tapia','1ZGW22JND2QSXE3p6SD44XYQAETMxClXv',[
     ['01.jpg','1UmVLG_p4alKMxobPviTdsxe-a3gmPa5-'],['02.jpg','120iRUDYFxuWkJJpZg1F6ndZo_h1PvAIm'],['03.jpg','1DBiEC6CjOEA9TFUWsT-5OdzyfcW0hTL3'],['04.jpg','18rWZ2SaWrDnEQU8mmGaLS4D3Z9Wcp8Zq'],['05.jpg','18-C3Uheydx8qNcPG_dmC9aw4Qa8K565Z'],['06.jpg','1OuR4ZZ1dnv9J3Ltaa-_74DkDXvYO-h0y'],['07.jpg','1SCdkg4F12Jb3nvOpSYEjHPwP_GtXcjx6'],['08.jpg','1rfdkBSL5Rlf_vi-hcXBNOJbYjOMiWmpP']]],
   ['AUD7V001-1--Proyecto-VII--Pradenas','1rHtrfA5TqPwy7YG092ln9uE8jNe7Nuw-',[
-    ['01.jpeg','1WRYTN-dkVL06Y-Upy-7Lve18D4IyfqNi'],['02.jpeg','17EuEeOfo5OBF2d7Zzoii_VaJEimjbqkd'],['03.jpeg','1YdbeDBBEBT_cljOLPxTJmbXTbDwp8VrX'],['04.jpeg','1MHR03STAOZy4Y26Vc-zKAqak3wQ7KY3Y'],['06.jpeg','1LdNSsgQ-GqK8KKzTBDKm1naBrbeMLeF8'],['07.jpeg','1zZk0p8yd58lNkMHGtZf7PkAArPt8g5rX'],['08.jpeg','1gZCjo_T0FaBhwnTXkta6B52VhzitqnIt'],['09.jpeg','1f3ysGcgSRdQoIZXwy9Z2cVa8ZJqF2qOl'],['10.jpeg','16SUsJ1adBw7QQBd_aUA-3kuOHfrQyJC6'],['30.jpeg','1iKc6fmUl6TN_5OIELE2IVKWou3ztuBCZ'],['31.jpeg','18YEI6Pgj_UUTqzCLLXp8Bm52nwPDXQ0Q'],['32.jpeg','1RumqikbdzqtrpxDc725g2VI0b5urn_R-'],['33.jpeg','1UojLJjt77Q5BnF9kelvEQiQwTT07AoSn'],['34.jpeg','1tFg5iGYQV5V7hQn_6hdOzAi3Potgu82o']]]
+    ['01.jpg','1gNVDtgTPrwZfAjygE4hcENjhFbJ1O8Oy'],['02.jpg','194fd0VODn__SMLglbCrs0qLVKuTK0Qoa'],['03.jpg','1YhkmqyFr02-hU1gi4GPLr0-YAbDRcwL0'],['04.jpg','10PsWN2mzwsd3Pj_UUI8OATYP7SBe1ow4'],['05.jpg','1ZjOh56axoKmyl1CVsTJ524uYU_JHFVOr'],['06.jpg','1Nq-iVwK-lckKAMrGdKCZfHbKPCSYjCa4']]]
 ].map(([name,id,files]) => ({name, id, files: files.map(([name,id]) => ({name,id}))}));
 
 const $ = s => document.querySelector(s);
