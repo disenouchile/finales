@@ -34,15 +34,15 @@ const CONFIG = {
    ===================================================================== */
 
 const PURPOSE = {
-  'Proyecto I':   'Despertar la mirada proyectual observando, definiendo y conceptualizando relaciones del entorno con representación integrada y diversa.',
-  'Proyecto II':  'Profundizar en la observación y problematización del contexto para conceptualizar y formalizar propuestas de diseño de interacción de baja complejidad.',
-  'Proyecto III': 'Aplicar la metodología del diseño en contextos comunitarios para propuestas de complejidad baja-media con control básico de recursos y acercamiento a menciones.',
-  'Proyecto IV':  'Consolidar la metodología y sus instrumentos en propuestas de complejidad media, comunitarias y multiescalares, con oficios, restricciones productivas y enfoque por mención.',
-  'Proyecto V':   'Estructurar propuestas de complejidad media-alta en la mención, con énfasis morfológico y técnico, fundamentadas en contexto y validadas experimentalmente.',
-  'Proyecto VI':  'Estructurar propuestas de alta complejidad en la mención, con impacto social y cultural y factibilidad técnica, productiva y económica validada en entornos reales.',
-  'Proyecto VII': 'Integrar, en propuestas de alta complejidad en la mención, valor social, cultural y ambiental con factibilidad validada y una lectura crítica y realista del mercado laboral.'
+  'Proyecto I':   'Despertar la mirada proyectual observando, conceptualizando y representando relaciones del entorno, con respeto por la diversidad.',
+  'Proyecto II':  'Problematizar prácticas cotidianas para formalizar artefactos de baja complejidad que articulen la interacción entre personas, acciones y significados.',
+  'Proyecto III': 'Aplicar la metodología del diseño para detectar necesidades y comunicar propuestas de complejidad baja-media, con control básico de recursos.',
+  'Proyecto IV':  'Consolidar la metodología del diseño en propuestas multiescalares de complejidad media, incorporando oficios, restricciones productivas y gestión de recursos.',
+  'Proyecto V':   'Desarrollar propuestas de complejidad media-alta, con énfasis en morfología y técnica, fundamentadas en investigación y validadas experimentalmente.',
+  'Proyecto VI':  'Desarrollar propuestas de alta complejidad, con factibilidad técnica, productiva y económica validada en entornos reales.',
+  'Proyecto VII': 'Consolidar el desarrollo de propuestas de alta complejidad y factibilidad integral, incorporando documentación técnica ejecutable y defensa ante contrapartes externas, como antesala de la Práctica Laboral.'
 };
-
+   
 const PROJECTS = [
   {codigo:'AUD10001-1',     nivel:'Proyecto I',     numero:'01', nombre:'INICIO',                   descripcion:'Sección a cargo del Prof. Daniel Ferrera'},
   {codigo:'AUD10001-2',     nivel:'Proyecto I',     numero:'02', nombre:'MONÓCULOS',                descripcion:'Sección a cargo de la docente Paula Ron'},
