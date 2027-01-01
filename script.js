@@ -182,9 +182,8 @@ function ticketHTML(p){
   return `
           <h4>${esc(p.course || 'Proyecto')}</h4>
           ${has ? `
-            ${m.purpose ? `<p class="label">Propósito formativo</p>` : ''}
             ${m.purpose ? `<p class="purpose">${esc(m.purpose)}</p>` : ''}
-            ${m.desc ? `<p>${esc(m.desc)}</p>` : ''}`
+            ${m.desc ? `<p class="desc">${esc(m.desc)}</p>` : ''}`
           : `<p class="empty">Descripción pendiente.</p>`}
           <dl>
             ${m.students ? `<dt>Estudiantes</dt><dd>${esc(m.students)}</dd>` : ''}
