@@ -107,16 +107,16 @@ body.menu #nav{clip-path:circle(150% at calc(100% - 60px) 43px)}
 .tags span:first-child{background:var(--paper);color:var(--black);border-color:var(--paper);font-weight:700}
 .pb{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:900px){.pb{grid-template-columns:minmax(0,1fr)}}
-.ticket{position:sticky;top:100px;background:var(--paper);color:var(--black);padding:34px 28px;rotate:-1.2deg;font-size:15px;line-height:1.6;
+.ticket{position:sticky;top:100px;background:var(--paper);color:var(--black);padding:34px 28px;rotate:-1.2deg;font-size:.875rem;line-height:1.6;
   -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;
           mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
 @media(max-width:900px){.ticket{position:static}}
-.ticket h4{margin:0 0 12px;font-size:15px}
+.ticket h4{margin:0 0 12px;font-size:.875rem}
 .ticket p{margin:0 0 14px}
 .ticket .purpose{font-weight:700}
-.ticket .desc{font-size:calc(15px - 1pt)}   /* 1 pt menos que el resto del ticket */
-.ticket .empty{color:#888;font-size:13px}
-.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed #aaa;font-size:13px}
+.ticket .desc{font-size:.75rem}   /* escala del ticket en rem (con 16px por defecto): nivel y propósito .875 = 14px, sección .75 = 12px, código .6875 = 11px */
+.ticket .empty{color:#888;font-size:.75rem}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:18px 0 0;padding-top:14px;border-top:1px dashed #aaa;font-size:.6875rem}
 .ticket dt{color:#777}.ticket dd{margin:0}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .rail::-webkit-scrollbar{display:none}
